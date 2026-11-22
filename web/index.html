@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Semester In</title>
+<meta name="description" content="An interactive look at a classroom model that classifies recorded student dropout outcomes from enrollment and first-semester information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#alex">Skip to the interactive profile</a>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>One Semester In</a>
+  <nav aria-label="Sections">
+    <a href="#cohort">Cohort</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#cutoff">Cutoff</a>
+    <a href="#versus">A vs B</a>
+    <a href="#mattered">What mattered</a>
+    <a href="#alex" class="nav-cta">Meet Alex</a>
+  </nav>
+</header>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">ITEC 3040 · Student dropout classification</p>
+    <h1>Does the first semester <em>tell us</em> who leaves?</h1>
+    <p class="lede">We trained a model on <strong data-count="3539">3,539</strong> students from one Portuguese institution, then tested it once on <strong data-count="885">885</strong> students it had never seen.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#cohort">Watch the test unfold</a>
+      <a class="btn btn-ghost" href="#alex">Try a made-up profile</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- COHORT SCROLLYTELLING -->
+<section id="cohort" class="cohort">
+  <div class="cohort-stage">
+    <canvas class="cohort-canvas" role="img" aria-label="885 dots, one per test student, rearranging into the model's correct predictions and mistakes."></canvas>
+  </div>
+  <div class="cohort-steps">
+    <article class="step" data-step="0">
+      <span class="step-num">01</span>
+      <h2>885 students.</h2>
+      <p>Each dot is one student from the reserved test set. The model never saw them during training or tuning.</p>
+    </article>
+    <article class="step" data-step="1">
+      <span class="step-num">02</span>
+      <h2><span class="hl-drop">284</span> had a recorded dropout.</h2>
+      <p>The other <span class="hl-stay">601</span> were still enrolled or had graduated. Still enrolled does not guarantee graduation.</p>
+    </article>
+    <article class="step" data-step="2">
+      <span class="step-num">03</span>
+      <h2>The model flagged <span class="hl-flag">316</span>.</h2>
+      <p>It used enrollment information plus first-semester results, and flagged anyone scoring 0.3 or higher.</p>
+    </article>
+    <article class="step" data-step="3">
+      <span class="step-num">04</span>
+      <h2>It caught <span class="hl-drop">216</span> and missed <span class="hl-miss">68</span>.</h2>
+      <p>Recall is <strong>76.1%</strong>: the share of actual dropouts the model caught.</p>
+    </article>
+    <article class="step" data-step="4">
+      <span class="step-num">05</span>
+      <h2><span class="hl-flag">100</span> were false alarms.</h2>
+      <p>Precision is <strong>68.4%</strong>: of the 316 flagged students, 216 actually had a dropout outcome. 501 students were correctly not flagged.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SCORECARD -->
+<section id="scorecard" class="section">
+  <div class="section-head">
+    <p class="eyebrow">Final test · evaluated once</p>
+    <h2>The scorecard</h2>
+    <p>Logistic regression B, C = 1, cutoff 0.3. Tap a card to see how it is calculated.</p>
+  </div>
+  <div class="cards" id="metric-cards"></div>
+  <div class="mini-metrics" id="mini-metrics"></div>
+</section>
+
+<!-- CUTOFF -->
+<section id="cutoff" class="section">
+  <div class="section-head">
+    <p class="eyebrow">Validation · five folds, training data only</p>
+    <h2>Where do you draw the line?</h2>
+    <p>A lower cutoff catches more dropouts but raises more false alarms. We chose 0.3 because it had the highest mean validation F1 of the four cutoffs we tried.</p>
+  </div>
+  <div class="cutoff-panel">
+    <div class="cutoff-controls">
+      <div class="segmented" role="radiogroup" aria-label="Feature set" id="cutoff-version">
+        <button role="radio" aria-checked="false" data-v="A">A · enrollment</button>
+        <button role="radio" aria-checked="true" data-v="B">B · + semester one</button>
+      </div>
+      <label class="cutoff-slider">
+        <span>Cutoff <output id="cutoff-out">0.3</output></span>
+        <input type="range" id="cutoff-range" min="0" max="3" step="1" value="0" aria-describedby="cutoff-ticks">
+        <span class="ticks" id="cutoff-ticks"><span>0.3</span><span>0.4</span><span>0.5</span><span>0.6</span></span>
+      </label>
+      <p class="chosen-note" id="chosen-note"></p>
+    </div>
+    <div class="cutoff-viz">
+      <div class="waffle-wrap">
+        <div class="waffle" id="waffle" aria-hidden="true"></div>
+        <p class="waffle-caption"><strong id="waffle-n">78</strong> of every 100 actual dropouts caught <span class="muted">(recall)</span></p>
+      </div>
+      <div class="bars" id="cutoff-bars"></div>
+    </div>
+  </div>
+  <p class="fineprint">Mean of five validation folds. Model A uses C = 10, model B uses C = 1. These are not the final test results.</p>
+</section>
+
+<!-- A VS B -->
+<section id="versus" class="section">
+  <div class="section-head">
+    <p class="eyebrow">Validation · initial models, cutoff 0.5</p>
+    <h2>Does semester one change the picture?</h2>
+    <p><strong>A</strong> knows only enrollment information. <strong>B</strong> adds first-semester progress. Switch the metric and compare each pair.</p>
+  </div>
+  <div class="segmented metric-tabs" role="radiogroup" aria-label="Metric" id="versus-metric">
+    <button role="radio" aria-checked="true" data-m="F1">F1</button>
+    <button role="radio" aria-checked="false" data-m="recall">Recall</button>
+    <button role="radio" aria-checked="false" data-m="precision">Precision</button>
+    <button role="radio" aria-checked="false" data-m="accuracy">Accuracy</button>
+  </div>
+  <div class="versus" id="versus-chart"></div>
+  <p class="fineprint">Initial models before tuning, averaged across five validation folds. The baseline always predicts the majority class. Final B was selected using validation; only B received the final test evaluation.</p>
+</section>
+
+<!-- WHAT MATTERED -->
+<section id="mattered" class="section">
+  <div class="section-head">
+    <p class="eyebrow">Permutation importance · validation</p>
+    <h2>What did the model lean on?</h2>
+    <p>We shuffled one column at a time and watched average precision drop. One column stands out.</p>
+  </div>
+  <div class="importance-controls">
+    <span>Show</span>
+    <div class="segmented" role="radiogroup" aria-label="Columns to show" id="importance-count">
+      <button role="radio" aria-checked="true" data-n="6">Top 6</button>
+      <button role="radio" aria-checked="false" data-n="10">Top 10</button>
+      <button role="radio" aria-checked="false" data-n="17">All 17</button>
+    </div>
+  </div>
+  <div class="importance" id="importance"></div>
+  <aside class="callout">
+    <span class="callout-num" data-count-dec="0.458">0.458</span>
+    <p><strong>Courses passed</strong> stood out most. Its negative weight means more passed courses lowers the dropout score when the other inputs stay fixed.</p>
+  </aside>
+  <p class="fineprint">These are metric decreases, not percentages of total importance. Related columns share information, and shuffling can create unrealistic combinations. This explains model behavior, not causes of dropout.</p>
+</section>
+
+<!-- ALEX -->
+<section id="alex" class="section alex">
+  <div class="section-head">
+    <p class="eyebrow">Live model · fictional profile</p>
+    <h2>Meet Alex.</h2>
+    <p>A made-up 20-year-old nursing student. Move the sliders and the locked final model rescores Alex instantly, right here in your browser. Nothing is saved or sent anywhere.</p>
+  </div>
+
+  <div class="lab">
+    <div class="lab-controls">
+      <div class="presets" role="group" aria-label="Example profiles">
+        <button class="chip is-active" data-preset="alex">Alex, as written</button>
+        <button class="chip" data-preset="rough">Rough first semester</button>
+        <button class="chip" data-preset="strong">Strong start</button>
+      </div>
+
+      <fieldset class="group">
+        <legend>First semester</legend>
+        <div class="sliders" id="semester-sliders"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Enrollment</legend>
+        <div class="sliders" id="enrollment-sliders"></div>
+        <div class="toggles">
+          <div class="segmented" role="radiogroup" aria-label="Attendance" id="attendance">
+            <button role="radio" aria-checked="true" data-val="1">Daytime</button>
+            <button role="radio" aria-checked="false" data-val="0">Evening</button>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="displaced">
+            <span class="switch-track" aria-hidden="true"></span>
+            Studying away from usual residence
+          </label>
+        </div>
+        <details class="more">
+          <summary>Background details <span class="muted">(7 categories)</span></summary>
+          <div class="selects" id="category-selects"></div>
+        </details>
+      </fieldset>
+    </div>
+
+    <div class="lab-result" aria-live="polite">
+      <div class="gauge-card">
+        <svg class="gauge" viewBox="0 0 240 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="gauge-grad" x1="0" x2="1">
+              <stop offset="0" stop-color="var(--stay)"/>
+              <stop offset=".3" stop-color="var(--flag)"/>
+              <stop offset="1" stop-color="var(--drop)"/>
+            </linearGradient>
+          </defs>
+          <path class="gauge-track" d="M20 120 A100 100 0 0 1 220 120"/>
+          <path class="gauge-fill" id="gauge-fill" d="M20 120 A100 100 0 0 1 220 120" pathLength="1"/>
+          <g id="gauge-cutoff"></g>
+          <g id="gauge-needle"><line x1="120" y1="120" x2="120" y2="34"/><circle cx="120" cy="120" r="7"/></g>
+        </svg>
+        <div class="gauge-readout">
+          <span class="score" id="score">0.000</span>
+          <span class="score-label">example model score</span>
+        </div>
+        <div class="verdict" id="verdict"></div>
+        <p class="verdict-text" id="verdict-text"></p>
+      </div>
+
+      <div class="whatif">
+        <div class="whatif-head">
+          <h3>What if Alex passed more courses?</h3>
+          <p class="muted">Same profile, only courses passed changes. Tap a point.</p>
+        </div>
+        <svg class="whatif-chart" id="whatif" viewBox="0 0 360 180" role="img" aria-label="Model score for each number of courses passed"></svg>
+      </div>
+      <p class="fineprint">This score is not a confirmed probability. It is a classroom example, not a prediction about a real student. Scores for unusual profiles may be unreliable. Changing one input shows how the model reacts; it does not prove cause and effect.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINE PRINT -->
+<section class="section limits">
+  <div class="section-head">
+    <p class="eyebrow">Read before you share</p>
+    <h2>What this is, and isn't.</h2>
+  </div>
+  <div class="limit-grid">
+    <div><h3>Looking back, not ahead</h3><p>No dropout dates are available, so this is retrospective classification, not a validated prediction of future dropout after semester one.</p></div>
+    <div><h3>One institution</h3><p>Results may not generalize to other institutions, programs or years.</p></div>
+    <div><h3>Fairness review pending</h3><p>Parental information may reflect socioeconomic differences. Subgroup fairness review remains needed.</p></div>
+    <div><h3>Not for real decisions</h3><p>Educational demonstration only. Do not use it for admission, funding or student-support decisions. Use made-up profiles only.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>ITEC 3040 course project · Logistic regression B, C = 1, cutoff 0.3 · Test set evaluated once on 885 students.</p>
+  <p class="muted">Data: Kaggle “Higher Education Predictors of Student Retention” (from UCI dataset 697).</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
