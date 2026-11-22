@@ -194,7 +194,7 @@
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const small = W < 520;
-      const padL = small ? 18 : 92, padT = small ? 44 : 58, gap = small ? 26 : 34;
+      const padL = small ? 26 : 92, padT = small ? 44 : 58, gap = small ? 26 : 34;
       const qw = (W - padL - gap - 8) / 2, qh = (H - padT - gap - 8) / 2;
       // Uniform dot spacing so area stays proportional to count; largest block (TN) must fit.
       s = Math.sqrt(qw * qh / counts.TN);
@@ -260,7 +260,10 @@
         lab('Enrolled or graduated', counts.FP + counts.TN, bw + gap + bw / 2, top1 - 18, 'center', C.stay, [1]),
         lab('Flagged', null, midL, padT - 22, 'center', C.flag, [2, 3, 4]),
         lab('Not flagged', null, midR, padT - 22, 'center', C.text, [2, 3, 4]),
-        ...(small ? [] : [
+        ...(small ? [
+          { ...lab('Actual dropout', null, 10, y0 + qh / 2, 'center', C.drop, [2, 3, 4], 11), rot: true },
+          { ...lab('Actual other', null, 10, y1 + qh / 2, 'center', C.stay, [2, 3, 4], 11), rot: true },
+        ] : [
           lab('Actual', null, padL - 14, y0 + qh / 2 - 8, 'right', C.drop, [2, 3, 4]),
           lab('dropout', null, padL - 14, y0 + qh / 2 + 8, 'right', C.drop, [2, 3, 4]),
           lab('Actual', null, padL - 14, y1 + qh / 2 - 8, 'right', C.stay, [2, 3, 4]),
@@ -322,7 +325,8 @@
         ctx.textBaseline = 'middle';
         if (l.n != null && l.steps.some(x => x >= 3)) {
           // Big count on a dark plate for legibility over dots.
-          ctx.font = `500 ${l.size * 2.4}px Fraunces, Georgia, serif`;
+          const big = W < 520 ? l.size * 1.9 : l.size * 2.4;
+          ctx.font = `500 ${big}px Fraunces, Georgia, serif`;
           const w = Math.max(ctx.measureText(String(l.n)).width, 80) + 28;
           ctx.fillStyle = `rgba(11,16,25,${.82 * a})`;
           roundRect(l.x - w / 2, l.y - 34, w, 66, 12); ctx.fill();
@@ -331,6 +335,12 @@
           ctx.font = `500 11px "Geist Mono", monospace`;
           ctx.fillStyle = `rgba(${C.text},${.75 * a})`;
           ctx.fillText(l.text.toUpperCase(), l.x, l.y + 20);
+        } else if (l.rot) {
+          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(-Math.PI / 2);
+          ctx.font = `500 ${l.size}px Geist, system-ui, sans-serif`;
+          ctx.fillStyle = `rgba(${l.color},${a})`;
+          ctx.fillText(l.text, 0, 0);
+          ctx.restore();
         } else {
           ctx.font = `500 ${l.size}px Geist, system-ui, sans-serif`;
           ctx.fillStyle = `rgba(${l.color},${a})`;
@@ -620,6 +630,12 @@
     svgEl('line', { x1: a1, y1: b1, x2: a2, y2: b2 }, cutG);
     svgEl('text', { x: tx, y: ty, 'text-anchor': 'middle' }, cutG).textContent = 'cutoff ' + CUTOFF;
     [[0, '0'], [1, '1']].forEach(([v, t]) => { const [x, y] = polar(v, R); svgEl('text', { x, y: y + 22, 'text-anchor': 'middle' }, cutG).textContent = t; });
+    const dock = $('#dock'), dockScore = $('#dock-score'), dockFill = $('#dock-fill'), dockVerdict = $('#dock-verdict');
+    $('.dock-cut', dock).style.left = CUTOFF * 100 + '%';
+    let controlsVisible = false, gaugeVisible = true;
+    const showDock = () => dock.classList.toggle('is-shown', controlsVisible && !gaugeVisible);
+    new IntersectionObserver(([e]) => { controlsVisible = e.isIntersecting; showDock(); }).observe($('.lab-controls'));
+    new IntersectionObserver(([e]) => { gaugeVisible = e.isIntersecting; showDock(); }, { rootMargin: '-60px 0px 0px 0px' }).observe($('.gauge-readout'));
     const needle = $('#gauge-needle'), fill = $('#gauge-fill'), scoreEl = $('#score');
     let shownScore = 0, target = 0, vel = 0, raf = 0, lastFlag = null;
     function animateGauge() {
@@ -631,6 +647,8 @@
       needle.setAttribute('transform', `rotate(${-90 + s * 180} ${cx} ${cy})`);
       fill.setAttribute('stroke-dasharray', `${s} 1`);
       scoreEl.textContent = s.toFixed(3);
+      dockScore.textContent = s.toFixed(3);
+      dockFill.style.transform = `scaleX(${s})`;
       raf = shownScore === target ? 0 : requestAnimationFrame(animateGauge);
     }
 
@@ -685,6 +703,8 @@
       v.textContent = flagged ? 'Classified: dropout' : 'Classified: other outcome';
       if (lastFlag !== null && lastFlag !== flagged) { v.classList.add('pop'); }
       lastFlag = flagged;
+      dockVerdict.className = 'dock-verdict ' + (flagged ? 'flagged' : 'clear');
+      dockVerdict.textContent = flagged ? 'Dropout' : 'Other outcome';
       $('.gauge-card').classList.toggle('is-flagged', flagged);
       $('.gauge-card').classList.toggle('is-clear', !flagged);
       $('#verdict-text').innerHTML = `The model turned the profile into numbers, applied its learned weights and returned <strong>${s.toFixed(3)}</strong>. That is ${flagged ? 'at or above' : 'below'} the <strong>${CUTOFF}</strong> cutoff, so it assigns the <strong>${flagged ? 'dropout' : 'other outcome'}</strong> class.`;

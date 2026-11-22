@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1019">
 <title>One Semester In</title>
 <meta name="description" content="An interactive look at a classroom model that classifies recorded student dropout outcomes from enrollment and first-semester information.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,29 +51,39 @@
   </div>
   <div class="cohort-steps">
     <article class="step" data-step="0">
-      <span class="step-num">01</span>
-      <h2>885 students.</h2>
-      <p>Each dot is one student from the reserved test set. The model never saw them during training or tuning.</p>
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h2>885 students.</h2>
+        <p>Each dot is one student from the reserved test set. The model never saw them during training or tuning.</p>
+      </div>
     </article>
     <article class="step" data-step="1">
-      <span class="step-num">02</span>
-      <h2><span class="hl-drop">284</span> had a recorded dropout.</h2>
-      <p>The other <span class="hl-stay">601</span> were still enrolled or had graduated. Still enrolled does not guarantee graduation.</p>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h2><span class="hl-drop">284</span> had a recorded dropout.</h2>
+        <p>The other <span class="hl-stay">601</span> were still enrolled or had graduated. Still enrolled does not guarantee graduation.</p>
+      </div>
     </article>
     <article class="step" data-step="2">
-      <span class="step-num">03</span>
-      <h2>The model flagged <span class="hl-flag">316</span>.</h2>
-      <p>It used enrollment information plus first-semester results, and flagged anyone scoring 0.3 or higher.</p>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <h2>The model flagged <span class="hl-flag">316</span>.</h2>
+        <p>It used enrollment information plus first-semester results, and flagged anyone scoring 0.3 or higher.</p>
+      </div>
     </article>
     <article class="step" data-step="3">
-      <span class="step-num">04</span>
-      <h2>It caught <span class="hl-drop">216</span> and missed <span class="hl-miss">68</span>.</h2>
-      <p>Recall is <strong>76.1%</strong>: the share of actual dropouts the model caught.</p>
+      <div class="step-card">
+        <span class="step-num">04</span>
+        <h2>It caught <span class="hl-drop">216</span> and missed <span class="hl-miss">68</span>.</h2>
+        <p>Recall is <strong>76.1%</strong>: the share of actual dropouts the model caught.</p>
+      </div>
     </article>
     <article class="step" data-step="4">
-      <span class="step-num">05</span>
-      <h2><span class="hl-flag">100</span> were false alarms.</h2>
-      <p>Precision is <strong>68.4%</strong>: of the 316 flagged students, 216 actually had a dropout outcome. 501 students were correctly not flagged.</p>
+      <div class="step-card">
+        <span class="step-num">05</span>
+        <h2><span class="hl-flag">100</span> were false alarms.</h2>
+        <p>Precision is <strong>68.4%</strong>: of the 316 flagged students, 216 actually had a dropout outcome. 501 students were correctly not flagged.</p>
+      </div>
     </article>
   </div>
 </section>
@@ -233,6 +244,11 @@
       </div>
       <p class="fineprint">This score is not a confirmed probability. It is a classroom example, not a prediction about a real student. Scores for unusual profiles may be unreliable. Changing one input shows how the model reacts; it does not prove cause and effect.</p>
     </div>
+  </div>
+  <div class="dock" id="dock" aria-hidden="true">
+    <span class="dock-score" id="dock-score">0.000</span>
+    <span class="dock-bar"><i class="dock-fill" id="dock-fill"></i><i class="dock-cut"></i></span>
+    <span class="dock-verdict" id="dock-verdict"></span>
   </div>
 </section>
 
