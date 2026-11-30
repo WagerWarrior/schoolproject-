@@ -307,5 +307,8 @@ This post-selection validation review does not establish fairness or causation.
 `report/Student Dropout Report Draft.docx` covers the three methods, EDA, preparation,
 validation, final testing, interpretation, subgroup review, app and limitations.
 The report includes the existing EDA plot. Add actual team contributions and approved
-intake/dictionary documents, and update the draft with the completed checks in
-`App Verification.txt` before submission.
+intake/dictionary documents before submission. The November 30 code review and checks are recorded in
+`submission/Code Review.txt`.
+
+The updated shared presentation and proposed team rehearsal sections are linked in
+`submission/Presentation Review.txt` and `submission/Team Presentation Plan.txt`.

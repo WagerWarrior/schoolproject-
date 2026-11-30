@@ -1,6 +1,10 @@
 PRESENTATION CORRECTIONS AND SIMPLE SPEAKING NOTES
 Reviewed November 30 against the shared Google Slides text and repository results.
 Keep the team's visual design and existing work.
+Update: these corrections are now applied to the shared 12-slide Google Slides deck.
+All slides were exported and visually checked; speaker notes include explanations
+and evidence links. The original design was retained with local text-fit repairs.
+https://docs.google.com/presentation/d/1xgwL0fiDcXbodJsjB77eFBJKE0TFF92c86OXBO1RTI4/edit
 
 Project overview
 Use: "Classifying recorded student dropout outcomes using enrollment and
@@ -44,8 +48,8 @@ Alex: age 20, Nursing, six enrolled courses, four passed, grade 12/20.
 Calculate with all other defaults: .400, above the .3 cutoff.
 Change only courses passed to six: .117, below the cutoff.
 Say "model score," not "40% confirmed dropout probability."
-The public demo linked in the slides is a separate presentation surface; verify its
-behavior against the submitted code before relying on it in the live presentation.
+The slide now links to the repository README for the reproducible local app.
+The previously linked hosted demo was not verified and is not the submission reference.
 
 Suggested conclusion text
 "First-semester progress improved validation F1 across all three methods.

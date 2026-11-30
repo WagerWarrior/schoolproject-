@@ -1,0 +1,40 @@
+PROPOSED TEAM PRESENTATION AND REVIEW PLAN — November 30, 2026
+
+Purpose: everyone should understand the whole project and have a meaningful speaking
+part. These are proposed responsibilities for final review and presentation, not
+claims that each person completed an equal share of the earlier implementation.
+Confirm the plan with the team before presenting.
+
+Reema Taskea — slides 1–3: introduce the question and explain the project scope.
+Review the deck's wording and transitions. Explain why recorded outcomes do not
+establish future dropout after semester one.
+
+Hannah May Juan — slides 4–5: explain the dataset, target, preparation and EDA.
+Check the intake/data dictionary against the 35-column assigned file. Explain
+why 67.9% baseline accuracy can still miss every dropout.
+
+Andrew Shepetchuk — slides 6–7: explain input sets A/B and all three classifiers.
+Review the split and fold workflow. Explain why preparation is fitted inside folds
+and why the baseline is separate from the three classification methods.
+
+Mary Vennam — slides 8–9: explain the validation comparisons and final test results.
+Check the reported numbers against the saved results. Explain precision, recall,
+false alarms, missed dropouts and why only B has final test results.
+
+Tamir Azbel — slides 10–12: lead the app demonstration, conclusion and Q&A.
+Lead technical integration, reproducibility checks and final package coordination.
+Explain Alex's 0.400 to 0.117 example and the limitations of uncalibrated scores.
+Tamir reports leading most of the implementation work; this plan does not reassign
+that completed work to other members.
+
+Shared preparation
+Aim for roughly equal speaking time, allowing the demo slightly more time. Every
+person should review the report and app and explain the research question, A/B,
+three methods, split, final cutoff and limitations in their own words. Rehearse
+handoffs together and ask one another basic questions.
+
+Contribution statements
+After doing the review above, each member should write one or two sentences naming
+their actual completed work and what they learned. Add those statements to the final
+report. Do not label this proposed plan as completed work or claim equal effort
+without the team's factual confirmation. Keep the AI-assistance disclosure accurate.

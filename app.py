@@ -101,7 +101,7 @@ elif page == 'What mattered':
                   'axis': {'title': 'Average precision drop', 'tickCount': 4}},
             'tooltip': [{'field': 'Input'}, {'field': 'Average precision drop', 'format': '.4f'}],
         },
-    }, use_container_width=True)
+    }, width='stretch')
     st.dataframe(top.round(4))
     st.write('Courses passed stood out most. Its negative model weight means more passed '
              'courses lowers the dropout score when the other inputs stay fixed.')
@@ -168,7 +168,7 @@ else:
         for i, (suffix, label, default) in enumerate(fields):
             profile[prefix + '(' + suffix + ')'] = (left if i % 2 == 0 else right).number_input(label, 0, 100, default)
         profile[prefix + '(grade)'] = right.number_input('Average grade (out of 20)', 0.0, 20.0, 12.0, step=0.1)
-        submitted = st.form_submit_button('Calculate example score', type='primary', use_container_width=True)
+        submitted = st.form_submit_button('Calculate example score', type='primary', width='stretch')
     # Check the course counts before making any prediction.
     if submitted:
         enrolled = profile[prefix + '(enrolled)']

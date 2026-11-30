@@ -1,10 +1,12 @@
 """Rebuild the locked app artifact from training data only, without test evaluation."""
 from pathlib import Path
 import json
+import warnings
 import joblib
 import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
+from sklearn.exceptions import ConvergenceWarning
 from preprocessing import make_preprocessor
 
 folder = Path(__file__).resolve().parent
@@ -21,6 +23,15 @@ X = pd.read_csv(folder / 'data/split/X_train.csv', index_col='source_row_index')
 y = pd.read_csv(folder / 'data/split/y_train.csv', index_col='source_row_index')['dropout']
 # Check that every input row lines up with the correct student's answer.
 assert X.index.equals(y.index)
+# Refuse an incomplete or mixed split instead of silently saving a different model.
+manifest = pd.read_csv(folder / 'data/split/split_manifest.csv', index_col='source_row_index')
+training_ids = manifest.index[manifest['split'].eq('train')]
+assert config['feature_set'] == 'B'
+assert X.index.is_unique and len(X) == 3539
+assert set(X.index) == set(training_ids)
+assert y.isin([0, 1]).all()
+# Match the final training script: do not save weights if learning fails to converge.
+warnings.simplefilter('error', ConvergenceWarning)
 # First encode and scale the inputs, then train logistic regression.
 model = Pipeline([
     ('prepare', make_preprocessor('B')),

@@ -6,6 +6,7 @@ Ready for team review
 - Saved aggregate comparisons, final test metrics and subgroup review in results/.
 - App Verification.txt records desktop/mobile and clean-environment checks.
 - Presentation Review.txt supplies specific corrections and suggested speaking notes.
+- Code Review.txt records the November 30 code fixes and verification.
 
 Required before final upload
 1. Confirm the approved intake and full data dictionary. The old shared Google Doc
@@ -14,10 +15,10 @@ Required before final upload
    retain it as the proposal record and explain changed implementation scope.
 2. Collect each member's actual contribution statement and add it to the report.
    Planned roles, repository invitations and slide authorship guesses are not evidence.
-3. Finish the presentation conclusion and add the three actual classifier methods,
-   validation design and limitations. Confirm everyone has a speaking section.
-4. Verify the hosted demo against the submitted Streamlit app before presenting it.
-   Keep the locally tested Streamlit app as the reproducible demonstration.
+3. Confirm the proposed speaking sections in Team Presentation Plan.txt and rehearse.
+   The shared 12-slide deck is updated, including the conclusion; all slides checked.
+4. Run the locally tested Streamlit app before the presentation. The slide links to
+   its README. Any separate hosted demo needs its own verification.
 5. Check the current eClass upload instructions and exact deadline, then upload the
    approved files and retain the submission receipt. No submission has been made here.
 

@@ -110,3 +110,17 @@ Report setup verification updated. See submission/ for the final checklist, spec
 presentation corrections and contribution statements awaiting team confirmation.
 The shared old intake points to a different dataset; confirm the corrected local
 intake/dictionary before submitting. No final eClass submission has been made.
+
+NOVEMBER 30 FINAL TECHNICAL AUDIT
+Re-read the complete live updated-v2 brief, including all seven required work items.
+Report and saved results cover EDA, preparation, three classifiers plus a baseline,
+required metrics, confusion matrix, interpretation, ethics, limitations and future work.
+Code/app checks passed; see submission/Code Review.txt for scope, fixes and evidence.
+The report explicitly explains that no engineered features were added.
+The corrected shared presentation now includes EDA, methods, shared validation,
+A/B F1 comparison, final metrics, demo steps, conclusion, limitations and source notes.
+Editor access was granted and the shared deck was updated in place to 12 slides.
+All slides were exported and visually checked; speaker notes were verified.
+Outstanding mandatory work: actual member self-assessments in the report; confirm
+and include the approved intake/dictionary; all five members must present; verify
+upload format/time on the assignment page, upload the approved package and save receipt.
