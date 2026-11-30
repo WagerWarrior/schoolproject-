@@ -21,7 +21,10 @@ Mary Vennam — slides 8–9: explain the validation comparisons and final test 
 Check the reported numbers against the saved results. Explain precision, recall,
 false alarms, missed dropouts and why only B has final test results.
 
-Tamir Azbel — slides 10–12: lead the app demonstration, conclusion and Q&A.
+Tamir Azbel — slide 10: lead the Interactive Dashboard demonstration and technical Q&A.
+This matches Reema’s November 28 request about the former slide 7.
+The current slide 7 covers methods and validation. See Dashboard Demo Script.txt.
+Reema leads the conclusion on slide 11; slide 12 opens shared Q&A.
 Lead technical integration, reproducibility checks and final package coordination.
 Explain Alex's 0.400 to 0.117 example and the limitations of uncalibrated scores.
 Tamir reports leading most of the implementation work; this plan does not reassign
