@@ -1,50 +1,107 @@
 # Student Dropout Classification
 
-Project repository: https://github.com/WagerWarrior/schoolproject-
+ITEC 3040 Group I investigates one question: does adding first-semester progress
+improve classification of recorded dropout outcomes compared with enrollment
+information alone? A uses 11 enrollment inputs; B adds six semester-one inputs.
+Dropout is 1; Enrolled and Graduate are 0. This is a classroom demonstration.
 
-## Run the simple Streamlit app
+## Quick start
 
-The app has three pages: Results, What mattered, and Try a made-up profile.
-It displays saved aggregate results and uses the locked model for example
-predictions. Inputs are not written to disk or a database. It runs locally;
-the GitHub repository is source code, not a hosted app.
+Download and extract the source ZIP, or clone
+[the repository](https://github.com/WagerWarrior/schoolproject-).
+Open a terminal **inside the project folder**. Use Python 3.12.
+
+### 1. Create the environment and install packages
+
+macOS / Linux:
 
 ```bash
+python3.12 -m venv .venv
 source .venv/bin/activate
-streamlit run app.py
+python -m pip install -r requirements.txt
 ```
 
-Open http://127.0.0.1:8501. Stop the server with Ctrl+C in its terminal.
-Use the sidebar to switch pages. Model comparison uses initial validation
-scores; the final test results are presented separately. The profile form uses
-all 17 original inputs, the saved encoding/scaling pipeline and cutoff 0.3.
-Scores are uncalibrated model scores, not established individual probabilities.
-Impossible course-count combinations are blocked. Use fictional profiles only.
+Windows PowerShell:
 
-For a fresh clone, install requirements and download the source data as below.
-Run scripts 01, 02, 03 and 04 to prepare the saved training split, then run
-`python 19_build_app_model.py` to rebuild the locked model using training rows
-only. This avoids rerunning the final test evaluation. Aggregate result files
-are already in Git. The Results and What mattered pages work without the local
-model; the profile page explains when the model is missing.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-Run `python check_app.py` to check navigation, filters, a prediction against the
-saved pipeline, the 0.3 cutoff and invalid-input handling. Requires the local model.
-Streamlit form and test APIs follow the official documentation:
-[forms](https://docs.streamlit.io/develop/api-reference/execution-flow/st.form),
-[AppTest](https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest).
+If PowerShell blocks activation, run commands using `.\.venv\Scripts\python.exe`
+in place of `python`; activation is only a convenience. Python 3.12 must already
+be installed. Check the active version with `python --version`.
 
-The app is a simple first version. Cohort filtering and per-profile feature
-contributions from the proposal are not implemented yet. A descriptive subgroup review and a Word report draft are now available; team
-contribution self-assessments remain before final report submission. Desktop/mobile walkthrough
-and a separate clean-environment setup passed; see `App Verification.txt` for scope.
+### 2. Download the assigned data
+
+Download `dataset.csv` from the
+[Kaggle dataset page](https://www.kaggle.com/datasets/thedevastator/higher-education-predictors-of-student-retention)
+(a free sign-in may be required). Extract it if downloaded as a ZIP, create
+`data/raw` in the project folder, and place the file at `data/raw/dataset.csv`.
+Use the assigned file with **4,424 rows and 35 columns**, including `Target`.
+The original UCI version has different category codes and additional columns;
+it is not a replacement for this assigned CSV.
+
+### 3. Prepare the data and build the app model
+
+Run these commands in order in the activated environment:
+
+```bash
+python 01_clean_unknown_codes.py
+python 02_check_numeric_columns.py
+python 03_check_enrollment_categories.py
+python 04_split_data.py
+python 19_build_app_model.py
+```
+
+Steps 01–03 check and decode the data. Step 04 saves the training/test membership.
+Step 19 learns the already-selected model from training rows only; it does not
+choose new settings or evaluate the test set. If it says the model already exists,
+no rebuild is needed. Do not delete the existing model just to run setup again.
+
+### 4. Check and open the app
+
+```bash
+python check_app.py
+python -m streamlit run app.py
+```
+
+Open http://127.0.0.1:8501. Stop the app with Ctrl+C in the terminal.
+Next time, activate the same environment and run the Streamlit command again.
+You do not need to repeat data preparation or model building.
+
+The app has three pages:
+
+- **Results:** compares saved validation results and shows final test results separately.
+- **What mattered:** shows which inputs the model relied on in validation.
+- **Try a made-up profile:** scores a fictional student using the saved pipeline and cutoff 0.3.
+
+For Alex, keep the defaults: score **0.400**. Change only courses passed from
+4 to 6 and calculate again: score **0.117**. This illustrates model behavior,
+not a calibrated probability or proof that a change causes a real outcome.
+Inputs are not saved. The app runs locally; GitHub hosts its source code.
+
+The Results and What mattered pages work from tracked aggregate files even when
+the local model is missing. The fictional-profile page and `check_app.py` need
+the model from step 19. Raw data, fitted models, environments and row-level
+predictions are excluded from Git; they must be created locally as above.
+
+## Where to start reading
+
+Read `Code Guide.txt` for definitions and the purpose of each script. Start with
+`feature_plan.json`, `04_split_data.py`, `preprocessing.py`,
+`08_train_first_models.py`, then the scoring block in `app.py`.
+`submission/Requirements Walkthrough.txt` maps every requirement to its evidence.
+The report and intake are in `report/`; current submission status is in
+`submission/Submission Checklist.txt`.
 
 ## Current status: final B model evaluated
 
 Interpretation completed in step 18 using final-model coefficients and
 training-only validation permutation importance. No final settings changed.
 
-The user locked logistic regression B, C=1, cutoff 0.3 before opening the held-out
+We locked logistic regression B, C=1, cutoff 0.3 before opening the held-out
 test data. We fitted a fresh preprocessing/model pipeline on all 3,539 training
 rows and evaluated once on the 885 test rows. No settings changed afterward.
 
@@ -81,28 +138,11 @@ a baseline, three classification methods, tuning, the final B evaluation,
 model interpretation, and a local Streamlit app. See Requirements Review.txt
 for the remaining submission work and Code Guide.txt for a simple reading order.
 
-## Setup
+## Reproduce the experiments (optional for running the app)
 
-Use Python 3.12. In the project folder:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Download the assigned `dataset.csv` from the
-[Kaggle dataset page](https://www.kaggle.com/datasets/thedevastator/higher-education-predictors-of-student-retention)
-and place it in `data/raw/dataset.csv` (create these folders if needed).
-Use the assigned 35-column file with 4,424 rows. Do not substitute the UCI file:
-it has different category codes and additional columns.
-
-Data, virtual environments, row-level predictions and fitted model files are
-excluded from Git. The verified category mapping in `resources/` documents
-the correspondence between the assigned codes and the
-[UCI source](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success).
-
-## Run in order
+The quick start above is enough for the app. The commands below regenerate the
+research outputs and can replace existing validation summaries. Use a separate
+copy of the project if you want to preserve the supplied results unchanged.
 
 ```bash
 python 01_clean_unknown_codes.py
@@ -177,7 +217,7 @@ The completed final evaluation is documented at the top of this README.
 - Trees use one-hot encoding without scaling, maximum depth 3, seed 42.
 - Random forests use one-hot encoding without scaling, 100 trees, seed 42,
   default unrestricted depth, bootstrap sampling and random feature subsets.
-- Results are validation results, not final test results. Test data remains reserved.
+- Results are validation results, not final test results. Test data was reserved at this stage.
 - Average precision and trapezoidal PR-AUC are recorded separately. Trapezoidal
   PR-AUC can be misleading for constant-score baselines because of interpolation.
 
@@ -207,7 +247,7 @@ Depth-3 results are preserved. See `results/tree_depth_comparison.csv`.
 Depth 5 improved B in four of five folds, but not A. B caught 700 dropouts
 versus 637, with 233 false alarms versus 206. Its F1 standard deviation across
 folds rose from 0.025 to 0.033. Logistic B still has a higher initial mean F1
-(0.702). No final model or test result is claimed.
+(0.702). No final model had been selected at that stage.
 
 ## Depth-7 comparison
 
@@ -221,7 +261,7 @@ We also tried depth 7 with the same folds, seed, input sets and cutoff.
 Depth 5 remains B's best tested depth by mean validation F1; depth 3 remains
 A's best. Increasing depth to 7 did not improve B. This alone does not prove
 overfitting. Logistic B still leads these candidates on mean validation F1.
-The test group remains reserved. Run step 13 after steps 10 and 12 to rebuild
+The test group was still reserved at that stage. Run step 13 after steps 10 and 12 to rebuild
 the complete three-depth comparison.
 
 ## Logistic regression C comparison
@@ -236,10 +276,10 @@ were fitted separately within each training fold. Only C changed.
 | B: plus semester one | 0.6954 | 0.7017 | 0.7014 |
 
 For B, C=1 and C=10 are effectively tied at this precision; the tiny difference
-is not evidence of a meaningful improvement. Keep C=1 as the current B
+is not evidence of a meaningful improvement. We retained C=1 as the B
 candidate. C=10 leads A on mean F1 at cutoff 0.5, but not on every metric.
-These are tuning results, not unbiased final performance estimates. No final
-model was selected or tested. See `results/logistic_c_summary.csv` for fold
+These are tuning results, not unbiased final performance estimates. At this stage no final
+model had been selected or tested. See `results/logistic_c_summary.csv` for fold
 means and standard deviations.
 
 ## Random forest leaf-size comparison
@@ -306,8 +346,9 @@ This post-selection validation review does not establish fairness or causation.
 
 `report/Student Dropout Report Draft.docx` covers the three methods, EDA, preparation,
 validation, final testing, interpretation, subgroup review, app and limitations.
-The report includes the existing EDA plot. Add actual team contributions and approved
-intake/dictionary documents before submission. The November 30 code review and checks are recorded in
+The report includes the EDA plot and agreed team responsibilities. Andrew’s assigned
+work remains pending; members must confirm completed contributions before submission.
+Include the updated intake/dictionary and retain the original proposal timeline. The November 30 code review and checks are recorded in
 `submission/Code Review.txt`.
 
 The updated shared presentation and proposed team rehearsal sections are linked in
