@@ -104,3 +104,9 @@ TECHNICAL RULES VERIFIED
 Python and standard analytics libraries, including scikit-learn, are explicitly allowed.
 Cursor AI is suggested for app development. Every claim needs a table, plot, metric or source.
 This does not replace any separate course-wide academic-integrity or AI-disclosure rules.
+
+NOVEMBER 30 SUBMISSION REVIEW
+Report setup verification updated. See submission/ for the final checklist, specific
+presentation corrections and contribution statements awaiting team confirmation.
+The shared old intake points to a different dataset; confirm the corrected local
+intake/dictionary before submitting. No final eClass submission has been made.
