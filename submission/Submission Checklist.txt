@@ -6,7 +6,7 @@ Checked and prepared
 - Machine-readable dictionary: resources/data_dictionary.csv; category keys in
   resources/verified_code_mappings.json.
 - Report: report/Student Dropout Report Draft.docx. Technical content reviewed;
-  actual member self-assessments still need to be added before this becomes final.
+  agreed responsibilities are now included. Andrew’s work remains pending.
 - Python code, Streamlit app, requirements.txt and README setup instructions.
 - Three classifiers plus baseline; validation comparisons, final test metrics,
   confusion matrix, interpretation, subgroup review and limitations documented.
@@ -14,8 +14,9 @@ Checked and prepared
 - See Code Review.txt, Intake and Upload Review.txt and App Verification.txt for evidence.
 
 Required before final upload
-1. Add each member's factual contribution self-assessment to the report and review
-   the final report together. Contribution Statements To Confirm.txt is a working draft.
+1. Andrew must complete his assigned slide preparation/rehearsal. Each member
+   should confirm their completed work in the report's contribution section, then
+   review the report together. The report still distinguishes assigned from completed work.
 2. Read the updated intake and scope changes as a team. No team approval is implied.
 3. Upload the approved intake/dictionary, final report, source ZIP with app/README,
    and presentation to the assignment. Retain the submission receipt.

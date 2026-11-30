@@ -1,17 +1,13 @@
-CONTRIBUTION STATEMENTS — TEAM CONFIRMATION REQUIRED
+TEAM CONTRIBUTIONS AND RESPONSIBILITIES
 
-Tamir Azbel — draft based on Tamir's account and this project session:
-I led the technical implementation, including data preparation, model comparisons,
-evaluation, the app and reproducibility checks, and coordinated submission preparation.
-I used AI assistance for code, documentation and testing. I am responsible for reviewing
-and understanding the submitted work.
+Tamir Azbel — Technical lead for data preparation, model implementation, app development and technical integration.
 
-Hannah May Juan — please supply your actual tasks, outputs and review work.
-Andrew Shepetchuk — please supply your actual tasks, outputs and review work.
-Reema Taskea — shared the final presentation link in the group; please confirm what
-content, design or analysis you personally prepared.
-Mary Vennam — discussed presentation design and requested the app for team review;
-please confirm your actual coordination, content and review work.
+Hannah May Juan — Dataset review, data dictionary and explanations of preprocessing.
 
-These notes are not complete final contribution statements. Do not convert planned
-roles or chat activity into unsupported claims of completed analysis or coding.
+Andrew Shepetchuk — Slide preparation and presentation rehearsal. Pending completion; Andrew did not participate in the shared work session.
+
+Reema Taskea — Model comparisons, checking that slide metrics match the report, and the conclusion.
+
+Mary Vennam — Intake and data dictionary review, report editing, testing the app with a fictional student, and checking the final submission files.
+
+Agreed task allocation; Andrew’s work remains pending. Each member should confirm their own completed work for the required self-assessment. AI tools assisted with code, documentation and testing.
