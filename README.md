@@ -36,7 +36,7 @@ Streamlit form and test APIs follow the official documentation:
 
 The app is a simple first version. Cohort filtering and per-profile feature
 contributions from the proposal are not implemented yet. A descriptive subgroup review and a Word report draft are now available; team
-contributions and final packaging remain before submission. Desktop/mobile walkthrough
+contribution self-assessments remain before final report submission. Desktop/mobile walkthrough
 and a separate clean-environment setup passed; see `App Verification.txt` for scope.
 
 ## Current status: final B model evaluated
@@ -312,3 +312,12 @@ intake/dictionary documents before submission. The November 30 code review and c
 
 The updated shared presentation and proposed team rehearsal sections are linked in
 `submission/Presentation Review.txt` and `submission/Team Presentation Plan.txt`.
+
+## Updated intake and data dictionary
+
+The current intake is in `report/Group I Intake and Data Dictionary Updated.docx`.
+It explains the project choices, evidence, limitations and changes from the proposal.
+`resources/data_dictionary.csv` covers all 35 source columns and the derived target;
+`resources/verified_code_mappings.json` supplies the complete category code keys.
+See `submission/Submission Checklist.txt` for checked upload requirements and remaining
+team contribution statements. Prepared files have not been uploaded to eClass.

@@ -1,29 +1,39 @@
 GROUP I SUBMISSION CHECKLIST — November 30, 2026
 
-Ready for team review
-- Report: report/Student Dropout Report Draft.docx (updated setup verification).
-- Python code, Streamlit app, requirements.txt and README.md.
-- Saved aggregate comparisons, final test metrics and subgroup review in results/.
-- App Verification.txt records desktop/mobile and clean-environment checks.
-- Presentation Review.txt supplies specific corrections and suggested speaking notes.
-- Code Review.txt records the November 30 code fixes and verification.
+Checked and prepared
+- Updated intake and full dictionary: report/Group I Intake and Data Dictionary Updated.docx.
+  Covers all 35 source columns plus the derived outcome; original proposal retained separately.
+- Machine-readable dictionary: resources/data_dictionary.csv; category keys in
+  resources/verified_code_mappings.json.
+- Report: report/Student Dropout Report Draft.docx. Technical content reviewed;
+  actual member self-assessments still need to be added before this becomes final.
+- Python code, Streamlit app, requirements.txt and README setup instructions.
+- Three classifiers plus baseline; validation comparisons, final test metrics,
+  confusion matrix, interpretation, subgroup review and limitations documented.
+- Shared 12-slide presentation includes conclusion; slides and notes checked.
+- See Code Review.txt, Intake and Upload Review.txt and App Verification.txt for evidence.
 
 Required before final upload
-1. Confirm the approved intake and full data dictionary. The old shared Google Doc
-   describes a different competition dataset and must not be used as the current intake.
-   The local ITEC_3040_Submission_With_Data_Dictionary.docx uses the assigned dataset;
-   retain it as the proposal record and explain changed implementation scope.
-2. Collect each member's actual contribution statement and add it to the report.
-   Planned roles, repository invitations and slide authorship guesses are not evidence.
-3. Confirm the proposed speaking sections in Team Presentation Plan.txt and rehearse.
-   The shared 12-slide deck is updated, including the conclusion; all slides checked.
-4. Run the locally tested Streamlit app before the presentation. The slide links to
-   its README. Any separate hosted demo needs its own verification.
-5. Check the current eClass upload instructions and exact deadline, then upload the
-   approved files and retain the submission receipt. No submission has been made here.
+1. Add each member's factual contribution self-assessment to the report and review
+   the final report together. Contribution Statements To Confirm.txt is a working draft.
+2. Read the updated intake and scope changes as a team. No team approval is implied.
+3. Upload the approved intake/dictionary, final report, source ZIP with app/README,
+   and presentation to the assignment. Retain the submission receipt.
+
+Verified upload requirements
+https://eclass.yorku.ca/mod/assign/view.php?id=4523187
+Project Group I; due Tuesday December 1, 2026, 11:59 PM (Toronto).
+Maximum 20 files; maximum 2 GB per file. No extension restriction, mandatory ZIP,
+or required filename pattern was displayed in the inspected form.
+Nothing was uploaded or submitted during this review.
+
+Presentation preparation
+All five members must participate. Confirm speaking sections and rehearse the app.
+A fresh dataset download/setup on a teammate's machine is recommended; earlier
+clean-environment checks used the existing assigned CSV. No hosted demo is verified.
 
 Package boundaries
-The source archive contains tracked code and aggregate outputs only. Raw student data,
-row-level predictions, credentials, virtual environments and fitted model files are
-excluded. Follow README.md to download the assigned CSV and rebuild the local model.
-The report remains a draft until the team adds factual contributions and reviews it.
+The source ZIP contains tracked code, documentation and aggregate outputs only.
+Raw data, row-level predictions, credentials, environments and fitted models are excluded.
+Follow README.md to obtain the assigned data and rebuild the local app model.
+The Upload files folder contains current candidates, not a completed submission.

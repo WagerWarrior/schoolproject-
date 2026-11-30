@@ -1,0 +1,31 @@
+INTAKE AND UPLOAD REVIEW — November 30, 2026
+
+Reviewed the original local intake against the assigned dataset.csv, feature_plan.json,
+preprocessing.py, verified category mappings, saved results and the course brief.
+The corrected intake documents the implementation and retains the proposal separately.
+
+Data: 4,424 rows, 35 source columns; no empty cells or exact duplicates.
+Dictionary: 35 source fields in CSV order plus the derived binary dropout target.
+Checked observed numeric ranges and category counts against the actual file.
+Corrected age/application-order treatment to numeric and attendance/displaced to
+unchanged binary inputs. Seven nominal model inputs are one-hot encoded.
+Documented unknown codes, exclusions, target mapping and full category keys.
+Clarified assigned 35-column file versus original UCI 37-column version.
+
+Reconciled scope: public repository, no engineered pass rate, no cohort filter,
+no individual feature contributions, no bootstrap intervals or sensitive-input ablation.
+A/B comparisons use shared validation; only locked B received final test evaluation.
+Added explanations of baseline failure, metric choice, cutoff trade-offs, held-out
+validation discipline, permutation limitations and the fictional Alex example.
+These explain the project reasoning without inventing individual contributions.
+Rendered the revised Word document and inspected all 12 pages.
+
+Course brief: https://eclass.yorku.ca/mod/resource/view.php?id=4550502
+Assignment: https://eclass.yorku.ca/mod/assign/view.php?id=4523187
+Verified live as Project Group I: due December 1, 2026 at 11:59 PM (Toronto),
+20-file maximum, 2 GB per file. No extension or filename restriction displayed.
+Status was Nothing has been submitted. File picker inspected without selecting a
+file; no attachment, upload or Save changes action performed. Empty form remained.
+
+Still required: each member's actual self-assessment in the report, team review,
+final upload and receipt. All members must participate in the presentation.
