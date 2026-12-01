@@ -40,8 +40,8 @@ README now provides a fresh setup sequence, data location, model rebuild, checks
 launch commands and a separate optional experiment workflow. Training is Python; the main website uses HTML, CSS and JavaScript.
 Fresh download on another team member's computer remains a recommended rehearsal.
 
-Team self-assessment: responsibilities are documented, but Andrew's assigned work
-is pending. Each member must confirm actual completed work; everyone must present.
+Team self-assessment: responsibilities are documented. Andrew’s slide preparation
+and rehearsal are confirmed completed. Everyone must present.
 Do not treat an assigned responsibility as evidence it was completed.
 
 Focused code review this pass

@@ -4,10 +4,10 @@ Tamir Azbel — Technical lead for data preparation, model implementation, app d
 
 Hannah May Juan — Dataset review, data dictionary and explanations of preprocessing.
 
-Andrew Shepetchuk — Slide preparation and presentation rehearsal. Pending completion; Andrew did not participate in the shared work session.
+Andrew Shepetchuk — Completed slide preparation and presentation rehearsal.
 
 Reema Taskea — Model comparisons, checking that slide metrics match the report, and the conclusion.
 
 Mary Vennam — Intake and data dictionary review, report editing, testing the app with a fictional student, and checking the final submission files.
 
-Agreed task allocation; Andrew’s work remains pending. Each member should confirm their own completed work for the required self-assessment. AI tools assisted with code, documentation and testing.
+Andrew’s completed slide preparation and rehearsal were confirmed by the team lead on December 1, 2026. Each member should review their own contribution statement for the required self-assessment. AI tools assisted with code, documentation and testing.
