@@ -175,40 +175,65 @@
   <div class="section-head">
     <p class="eyebrow">Live model · fictional profile</p>
     <h2>Meet Alex.</h2>
-    <p>A made-up 20-year-old nursing student. Move the sliders and the locked final model rescores Alex instantly, right here in your browser. Nothing is saved or sent anywhere.</p>
+    <p>Alex is a made-up 20-year-old nursing student. Use Alex as a starting point, or change the answers to build your own fictional student. The locked final model scores the profile right here in your browser. Nothing is saved or sent anywhere.</p>
+  </div>
+
+  <!-- First-time guide: how to use the form, plus a three-step walkthrough. -->
+  <div class="guide">
+    <div class="howto">
+      <h3>How to use this</h3>
+      <ul>
+        <li><b>Every answer starts as Alex’s example.</b> Keep any of them, or change them to make your own fictional student. Each field shows whether it still uses Alex’s value.</li>
+        <li><b>Drag a slider or type an exact number</b> in the box next to it. Pick options from the menus and switches.</li>
+        <li><b>The score updates by itself.</b> There is no Calculate button.</li>
+        <li><b>All course numbers and the grade are from the first semester only.</b> Grades use a 0–20 scale, where 20 is the highest.</li>
+      </ul>
+      <p class="muted small">Please use made-up students only, never real people.</p>
+    </div>
+    <div class="walk" id="walk">
+      <h3>Try this first</h3>
+      <ol>
+        <li data-walk="1"><span class="walk-dot" aria-hidden="true"></span><div><b>Start with Alex.</b> All fields already hold Alex’s example. <button type="button" class="link-btn" data-walk-act="reset">Reset to Alex’s example</button></div></li>
+        <li data-walk="2"><span class="walk-dot" aria-hidden="true"></span><div><b>Change “Courses passed” from 4 to 6.</b> Drag its slider or type 6 in its box. <button type="button" class="link-btn" data-walk-act="goto">Show me that field</button></div></li>
+        <li data-walk="3"><span class="walk-dot" aria-hidden="true"></span><div><b>Watch the score change.</b> <span id="walk-result"></span></div></li>
+      </ol>
+    </div>
   </div>
 
   <div class="lab">
     <div class="lab-controls">
-      <div class="presets" role="group" aria-label="Example profiles">
-        <button class="chip is-active" data-preset="alex">Alex, as written</button>
-        <button class="chip" data-preset="rough">Rough first semester</button>
-        <button class="chip" data-preset="strong">Strong start</button>
+      <!-- Reset, current status and other examples. -->
+      <div class="lab-toolbar">
+        <button type="button" class="reset-btn" id="reset-alex">↺ Reset to Alex’s example</button>
+        <p class="lab-status" id="lab-status" aria-live="polite"></p>
+      </div>
+      <div class="presets" role="group" aria-label="Other fictional examples">
+        <span class="presets-label">Other examples:</span>
+        <button type="button" class="chip" data-preset="rough">Rough first semester</button>
+        <button type="button" class="chip" data-preset="strong">Strong start</button>
+      </div>
+      <!-- Explains every automatic adjustment so no answer changes silently. -->
+      <div class="notice" id="lab-notice" role="status" aria-live="polite" hidden>
+        <span class="notice-text" id="lab-notice-text"></span>
+        <button type="button" class="notice-close" id="lab-notice-close" aria-label="Dismiss message">×</button>
       </div>
 
       <fieldset class="group">
-        <legend>First semester</legend>
-        <div class="sliders" id="semester-sliders"></div>
+        <legend>1 · First-semester results</legend>
+        <p class="group-intro">Everything here is about the student’s <b>first semester only</b>. Passed, credited and no-assessment courses can’t be more than courses enrolled.</p>
+        <div class="fields" id="semester-fields"></div>
       </fieldset>
 
       <fieldset class="group">
-        <legend>Enrollment</legend>
-        <div class="sliders" id="enrollment-sliders"></div>
-        <div class="toggles">
-          <div class="segmented" role="radiogroup" aria-label="Attendance" id="attendance">
-            <button role="radio" aria-checked="true" data-val="1">Daytime</button>
-            <button role="radio" aria-checked="false" data-val="0">Evening</button>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="displaced">
-            <span class="switch-track" aria-hidden="true"></span>
-            Studying away from usual residence
-          </label>
-        </div>
-        <details class="more">
-          <summary>Background details <span class="muted">(7 categories)</span></summary>
-          <div class="selects" id="category-selects"></div>
-        </details>
+        <legend>2 · Enrollment details</legend>
+        <p class="group-intro">What the student’s situation was when they enrolled.</p>
+        <div class="fields" id="enrollment-fields"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>3 · Family background</legend>
+        <p class="group-intro">Alex’s family details are “Unknown” or “Not specified”. These are options in the source data, so you can leave them as they are.</p>
+        <div class="fields" id="family-fields"></div>
       </fieldset>
     </div>
 
@@ -233,6 +258,13 @@
         </div>
         <div class="verdict" id="verdict"></div>
         <p class="verdict-text" id="verdict-text"></p>
+        <p class="live-tag"><span aria-hidden="true"></span>Updates automatically as you edit</p>
+        <!-- How to read the result. Cutoff text is filled from the model config in app.js. -->
+        <div class="read-score">
+          <p><i class="key flagged" aria-hidden="true"></i><span><b>Score <span data-cutoff>0.3</span> or higher</b> → dropout classification</span></p>
+          <p><i class="key clear" aria-hidden="true"></i><span><b>Score below <span data-cutoff>0.3</span></b> → other outcome (still enrolled or graduated)</span></p>
+          <p class="muted">The score is a model score, not a confirmed probability.</p>
+        </div>
       </div>
 
       <div class="whatif">

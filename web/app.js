@@ -536,90 +536,290 @@
   /* ---------- Alex: live model playground ---------- */
   (function alexLab() {
     const P = 'Curricular units 1st sem ';
-    const base = { ...D.alex.profile };
-    const profile = { ...base };
+    const ENROLLED = P + '(enrolled)', PASSED = P + '(approved)';
+    const base = { ...D.alex.profile };          // Alex's example values (never modified)
+    const profile = { ...base };                 // the answers currently in use
     const presets = {
-      alex: {},
-      rough: { [P + '(enrolled)']: 6, [P + '(evaluations)']: 9, [P + '(approved)']: 1, [P + '(grade)']: 10 },
-      strong: { [P + '(enrolled)']: 6, [P + '(evaluations)']: 6, [P + '(approved)']: 6, [P + '(grade)']: 14.5 },
+      rough: { [ENROLLED]: 6, [P + '(evaluations)']: 9, [PASSED]: 1, [P + '(grade)']: 10 },
+      strong: { [ENROLLED]: 6, [P + '(evaluations)']: 6, [PASSED]: 6, [P + '(grade)']: 14.5 },
     };
-    const semester = [
-      { col: P + '(enrolled)', label: 'Courses enrolled', min: 0, max: 20, step: 1 },
-      { col: P + '(approved)', label: 'Courses passed', min: 0, max: 20, step: 1, key: true, cap: true },
-      { col: P + '(grade)', label: 'Average grade', min: 0, max: 20, step: .1, note: 'out of 20', dec: 1 },
-      { col: P + '(evaluations)', label: 'Assessment attempts', min: 0, max: 40, step: 1 },
-      { col: P + '(credited)', label: 'Courses credited', min: 0, max: 20, step: 1, cap: true, note: 'from previous learning' },
-      { col: P + '(without evaluations)', label: 'Courses without assessments', min: 0, max: 20, step: 1, cap: true },
-    ];
-    const enrollment = [
-      { col: 'Age at enrollment', label: 'Age at enrollment', min: 17, max: 70, step: 1 },
-      { col: 'Application order', label: 'Application preference order', min: 0, max: 9, step: 1, note: 'order 0 has a documented ambiguity' },
-    ];
-    const inputs = {};
-    function buildSliders(list, root) {
-      list.forEach(f => {
-        const id = 'f-' + f.col.replace(/\W+/g, '-');
-        const wrap = document.createElement('div');
-        wrap.className = 'field' + (f.key ? ' key' : '');
-        wrap.innerHTML = `<div class="field-top"><label for="${id}"><span>${f.label}</span></label><output for="${id}"></output></div>
-          <input type="range" id="${id}" min="${f.min}" max="${f.max}" step="${f.step}">${f.note ? `<small>${f.note}</small>` : ''}`;
-        root.appendChild(wrap);
-        const input = $('input', wrap);
-        inputs[f.col] = { input, out: $('output', wrap), f };
-        input.addEventListener('input', () => {
-          profile[f.col] = +input.value;
-          if (f.col === P + '(enrolled)') applyCaps();
-          sync(); update(true);
-          markPreset(null);
-        });
+    const PRESET_NAMES = { rough: 'Rough first semester', strong: 'Strong start' };
+
+    /* Field definitions. `cap: true` means the value can't be more than courses enrolled. */
+    const NUMBER_FIELDS = {
+      semester: [
+        { col: ENROLLED, label: 'Courses enrolled', min: 0, max: 20, step: 1,
+          help: 'How many courses the student signed up for in the first semester.', eg: 'Alex took 6 courses.' },
+        { col: PASSED, label: 'Courses passed', min: 0, max: 20, step: 1, key: true, cap: true,
+          help: 'How many of those courses the student passed. Can’t be more than courses enrolled.', eg: 'Alex passed 4 of 6.' },
+        { col: P + '(grade)', label: 'Average grade', min: 0, max: 20, step: 0.1, decimal: true,
+          help: 'Average first-semester grade on a 0–20 scale (20 is the highest). Decimals like 12.5 are fine.', eg: 'Alex averaged 12.0.' },
+        { col: P + '(evaluations)', label: 'Assessment attempts', min: 0, max: 40, step: 1,
+          help: 'Total exams or assessments the student sat. A course can have more than one, so this can be higher than courses enrolled.', eg: 'Alex sat 6.' },
+        { col: P + '(credited)', label: 'Courses credited', min: 0, max: 20, step: 1, cap: true,
+          help: 'Courses counted from earlier study, so the student didn’t have to take them again.', eg: 'Alex has 0.' },
+        { col: P + '(without evaluations)', label: 'Courses without assessments', min: 0, max: 20, step: 1, cap: true,
+          help: 'Enrolled courses where the student never sat any assessment.', eg: 'Alex has 0.' },
+      ],
+      enrollment: [
+        { col: 'Age at enrollment', label: 'Age at enrollment', min: 17, max: 70, step: 1,
+          help: 'The student’s age when they first enrolled.', eg: 'Alex was 20.' },
+        { col: 'Application order', label: 'Application preference order', min: 0, max: 9, step: 1,
+          help: 'Where this program was on the student’s application list. 1 is first choice. Order 0 has a documented ambiguity in the source data.', eg: 'Alex’s first choice (1).' },
+      ],
+    };
+    const SELECT_FIELDS = {
+      enrollment: [
+        { col: 'Course', label: 'Degree program', help: 'The program the student enrolled in.' },
+        { col: 'Application mode', label: 'Admission route', help: 'How the student applied and was admitted.' },
+        { col: 'Previous qualification', label: 'Previous education', help: 'The student’s schooling before enrolling.' },
+      ],
+      family: [
+        { col: "Mother's qualification", label: 'Mother’s education', help: 'Highest schooling of the student’s mother.' },
+        { col: "Father's qualification", label: 'Father’s education', help: 'Highest schooling of the student’s father.' },
+        { col: "Mother's occupation", label: 'Mother’s occupation', help: 'The mother’s type of work.' },
+        { col: "Father's occupation", label: 'Father’s occupation', help: 'The father’s type of work.' },
+      ],
+    };
+    const ALL_NUMBERS = [...NUMBER_FIELDS.semester, ...NUMBER_FIELDS.enrollment];
+    const LABEL = {};                 // column -> friendly label, used in messages
+    const ui = {};                    // column -> { el, badge, ... } for re-rendering
+    const idFor = col => 'f-' + col.replace(/\W+/g, '-').toLowerCase();
+    const fmt = (f, v) => f && f.decimal && Number.isInteger(+v * 10) ? (+v).toFixed(1) : String(v);
+    const shown = col => {            // how a value is written in messages and badges
+      const f = ALL_NUMBERS.find(x => x.col === col);
+      if (col === 'Daytime/evening attendance') return profile[col] ? 'Daytime' : 'Evening';
+      if (col === 'Displaced') return profile[col] ? 'Yes' : 'No';
+      return f ? fmt(f, profile[col]) : profile[col];
+    };
+    const exampleText = col => {
+      const v = base[col], f = ALL_NUMBERS.find(x => x.col === col);
+      if (col === 'Daytime/evening attendance') return v ? 'Daytime' : 'Evening';
+      if (col === 'Displaced') return v ? 'Yes' : 'No';
+      return f ? fmt(f, v) : v;
+    };
+
+    // Shared wrapper: label, "Alex's example" badge, the control(s), help text.
+    function fieldShell(col, label, helpHtml, controlHtml, extraClass = '') {
+      const id = idFor(col);
+      LABEL[col] = label;
+      const wrap = document.createElement('div');
+      wrap.className = 'field ' + extraClass;
+      wrap.dataset.col = col;
+      wrap.innerHTML = `<div class="field-top"><label id="${id}-label" for="${id}">${label}</label><span class="badge" id="${id}-badge"></span></div>
+        ${controlHtml}
+        <p class="help" id="${id}-help">${helpHtml}</p>
+        <p class="field-error" id="${id}-error" hidden></p>`;
+      ui[col] = { el: wrap, badge: $('.badge', wrap), error: $('.field-error', wrap) };
+      return wrap;
+    }
+
+    /* Number fields: a slider and a typing box that always show the same value. */
+    function buildNumber(f, root) {
+      const id = idFor(f.col);
+      const wrap = fieldShell(f.col, f.label, `${f.help} <span class="eg">Example: ${f.eg}</span>`,
+        `<div class="field-inputs">
+          <input type="range" id="${id}" min="${f.min}" max="${f.max}" step="${f.step}" aria-describedby="${id}-help">
+          <input type="text" class="num" id="${id}-num" inputmode="${f.decimal ? 'decimal' : 'numeric'}" autocomplete="off"
+            aria-labelledby="${id}-label" aria-describedby="${id}-help ${id}-error" title="Type an exact number">
+        </div>`, f.key ? 'key' : '');
+      root.appendChild(wrap);
+      const range = $('input[type=range]', wrap), box = $('.num', wrap);
+      Object.assign(ui[f.col], { range, box, f });
+      range.addEventListener('input', () => setValue(f.col, +range.value, { from: 'slider' }));
+      box.addEventListener('input', () => typed(f, false));
+      box.addEventListener('change', () => typed(f, true));          // Enter or leaving the box
+      box.addEventListener('blur', () => restoreIfInvalid(f));
+      box.addEventListener('keydown', e => {                          // arrow keys step like a slider
+        const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const max = f.cap ? Math.min(f.max, profile[ENROLLED]) : f.max;
+        const next = clamp(Math.round((profile[f.col] + d * f.step) * 10) / 10, f.min, max);
+        setValue(f.col, next, { from: 'typed' });
       });
     }
-    buildSliders(semester, $('#semester-sliders'));
-    buildSliders(enrollment, $('#enrollment-sliders'));
 
-    // Category selects.
-    const LABELS = { Course: 'Degree program', 'Application mode': 'Admission route', 'Previous qualification': 'Previous education',
-      "Mother's qualification": "Mother's education", "Father's qualification": "Father's education" };
-    const selRoot = $('#category-selects');
-    const selects = {};
-    for (const [col, cats] of Object.entries(MODEL.categories)) {
-      const lab = document.createElement('label');
-      lab.innerHTML = `${LABELS[col] || col}<select>${cats.map(c => `<option>${c.replace(/</g, '&lt;')}</option>`).join('')}</select>`;
-      const sel = $('select', lab);
-      sel.addEventListener('change', () => { profile[col] = sel.value; update(true); markPreset(null); });
-      selects[col] = sel;
-      selRoot.appendChild(lab);
+    /* Check a typed value. Invalid input never changes the answer in use; we say why instead. */
+    function check(f, raw) {
+      const text = raw.trim();
+      const range = `${f.min} to ${f.max}`;
+      if (text === '') return { error: `Type a number from ${range}.` };
+      const ok = f.decimal ? /^\d+(\.\d*)?$/.test(text) : /^\d+$/.test(text);   // \"12.\" is fine mid-typing
+      if (!ok) return { error: f.decimal ? `Use a number from ${range}, like 12 or 12.5.` : `Use a whole number from ${range} (no letters or decimals).` };
+      const v = Number(text);
+      if (v < f.min || v > f.max) return { error: `${f.label} must be from ${range}.` };
+      if (f.cap && v > profile[ENROLLED]) return { error: `${f.label} can’t be more than courses enrolled (${profile[ENROLLED]}). Raise courses enrolled first if you need more.` };
+      return { value: v };
     }
-    const attendance = segmented($('#attendance'), ds => { profile['Daytime/evening attendance'] = +ds.val; update(true); });
-    const displaced = $('#displaced');
-    displaced.addEventListener('change', () => { profile.Displaced = displaced.checked ? 1 : 0; update(true); });
-
-    // Passed, credited and without-assessment counts can never exceed courses enrolled.
-    function applyCaps() {
-      const enrolled = profile[P + '(enrolled)'];
-      semester.filter(f => f.cap).forEach(f => {
-        inputs[f.col].input.max = enrolled;
-        profile[f.col] = Math.min(profile[f.col], enrolled);
-      });
-    }
-    function sync() {
-      for (const { input, out, f } of Object.values(inputs)) {
-        input.value = profile[f.col];
-        const txt = f.dec ? (+profile[f.col]).toFixed(f.dec) : String(profile[f.col]);
-        if (out.textContent !== txt) {
-          out.textContent = txt;
-          out.classList.remove('bump'); void out.offsetWidth; out.classList.add('bump');
-        }
-        setRangeFill(input, f.key ? css('--flag') : css('--text'));
+    function typed(f, committed) {
+      const { box } = ui[f.col];
+      const r = check(f, box.value);
+      if (r.error) return showError(f.col, `${r.error} The score is still using ${shown(f.col)}.`);
+      clearError(f.col);
+      // While still typing, don't apply an enrolled value that would lower other answers
+      // (typing "12" passes through "1"). Apply it once the user presses Enter or leaves the box.
+      if (f.col === ENROLLED && !committed && capsAffected(r.value).length) {
+        return showError(f.col, `Press Enter or click away to use ${r.value}. This will also lower ${capsAffected(r.value).map(c => LABEL[c].toLowerCase()).join(' and ')} to ${r.value}.`, true);
       }
-      for (const [col, sel] of Object.entries(selects)) sel.value = profile[col];
-      displaced.checked = profile.Displaced === 1;
+      if (r.value !== profile[f.col]) setValue(f.col, r.value, { from: 'typed' });
     }
+    function restoreIfInvalid(f) {
+      const { box } = ui[f.col];
+      if (check(f, box.value).error) {
+        showError(f.col, `“${box.value.trim() || 'blank'}” wasn’t used, so ${f.label.toLowerCase()} is still ${shown(f.col)}.`);
+        box.value = shown(f.col);
+      }
+    }
+    function showError(col, msg, soft = false) {
+      const u = ui[col];
+      u.error.textContent = msg; u.error.hidden = false;
+      u.error.classList.toggle('soft', soft);
+      if (u.box) u.box.setAttribute('aria-invalid', String(!soft));
+    }
+    function clearError(col) {
+      const u = ui[col];
+      if (!u.error.hidden) { u.error.hidden = true; u.error.textContent = ''; }
+      if (u.box) u.box.removeAttribute('aria-invalid');
+    }
+    const capped = ALL_NUMBERS.filter(f => f.cap).map(f => f.col);
+    const capsAffected = enrolled => capped.filter(c => profile[c] > enrolled);
+
+    /* Menus (dropdowns). */
+    function buildSelect(f, root) {
+      const id = idFor(f.col);
+      const options = MODEL.categories[f.col].map(c => `<option>${c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</option>`).join('');
+      root.appendChild(fieldShell(f.col, f.label, `${f.help} <span class="eg">Example: Alex’s is “${base[f.col]}”.</span>`,
+        `<select id="${id}" aria-describedby="${id}-help">${options}</select>`, 'select-field'));
+      const sel = $('select', ui[f.col].el);
+      ui[f.col].select = sel;
+      sel.addEventListener('change', () => setValue(f.col, sel.value, { from: 'menu' }));
+    }
+
+    /* Attendance (Daytime/Evening) and "studying away from home" switch. */
+    function buildToggles(root) {
+      const att = fieldShell('Daytime/evening attendance', 'Attendance',
+        'Whether the student mainly attends daytime or evening classes. <span class="eg">Example: Alex studies in the daytime.</span>',
+        `<div class="segmented" role="radiogroup" aria-labelledby="${idFor('Daytime/evening attendance')}-label" id="attendance">
+          <button type="button" role="radio" aria-checked="true" data-val="1">Daytime</button>
+          <button type="button" role="radio" aria-checked="false" data-val="0">Evening</button></div>`, 'toggle-field');
+      root.appendChild(att);
+      ui['Daytime/evening attendance'].seg = segmented($('#attendance', att), ds => {
+        if (+ds.val !== profile['Daytime/evening attendance']) setValue('Daytime/evening attendance', +ds.val, { from: 'menu' });
+      });
+      const dispId = idFor('Displaced');
+      const disp = fieldShell('Displaced', 'Studying away from home',
+        'Turn on if the student moved away from their usual home to study. <span class="eg">Example: Alex did not (off).</span>',
+        `<label class="switch"><input type="checkbox" id="${dispId}" aria-describedby="${dispId}-help"><span class="switch-track" aria-hidden="true"></span><span class="switch-text">No</span></label>`, 'toggle-field');
+      root.appendChild(disp);
+      const box = $('input', disp);
+      ui.Displaced.check = box;
+      box.addEventListener('change', () => setValue('Displaced', box.checked ? 1 : 0, { from: 'menu' }));
+    }
+
+    NUMBER_FIELDS.semester.forEach(f => buildNumber(f, $('#semester-fields')));
+    NUMBER_FIELDS.enrollment.forEach(f => buildNumber(f, $('#enrollment-fields')));
+    buildToggles($('#enrollment-fields'));
+    SELECT_FIELDS.enrollment.forEach(f => buildSelect(f, $('#enrollment-fields')));
+    SELECT_FIELDS.family.forEach(f => buildSelect(f, $('#family-fields')));
+    $$('[data-cutoff]').forEach(el => { el.textContent = CUTOFF; });
+
+    /* Every change goes through here so sliders, boxes and messages stay in sync. */
+    function setValue(col, value, { from } = {}) {
+      const notes = [];
+      if (col === ENROLLED) {
+        // Lowering courses enrolled can make other counts impossible, so lower them too and say so.
+        capsAffected(value).forEach(c => {
+          notes.push(`${LABEL[c]} was lowered from ${profile[c]} to ${value}`);
+          profile[c] = value;
+          flash(c);
+        });
+      }
+      profile[col] = value;
+      Object.keys(ui).forEach(clearError);   // older "wasn't used" messages no longer apply
+      if (notes.length) showNotice(`${notes.join('. ')}, because it can’t be more than courses enrolled (${value}).`);
+      else if (from !== 'preset') hideNotice();
+      markPreset(null);
+      render();
+      update();
+    }
+
+    function flash(col) {
+      const el = ui[col].el;
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    }
+    function showNotice(text) { $('#lab-notice-text').textContent = text; $('#lab-notice').hidden = false; }
+    function hideNotice() { $('#lab-notice').hidden = true; }
+    $('#lab-notice-close').addEventListener('click', hideNotice);
+
+    /* Draw every control from `profile`, and mark which answers still match Alex. */
+    function render() {
+      const enrolled = profile[ENROLLED];
+      for (const [col, u] of Object.entries(ui)) {
+        if (u.range) {
+          u.range.max = u.f.cap ? Math.min(u.f.max, enrolled) : u.f.max;   // slider can't pass enrolled
+          u.range.value = profile[col];
+          setRangeFill(u.range, u.f.key ? css('--flag') : css('--text'));
+          // Don't rewrite the box while someone is typing a value that's already in use (e.g. "12." → 12).
+          const typing = document.activeElement === u.box && Number(u.box.value.trim()) === profile[col];
+          if (!typing) u.box.value = fmt(u.f, profile[col]);
+        }
+        if (u.select) u.select.value = profile[col];
+        if (u.check) { u.check.checked = profile[col] === 1; $('.switch-text', u.el).textContent = profile[col] ? 'Yes' : 'No'; }
+        const same = profile[col] === base[col];
+        u.el.classList.toggle('changed', !same);
+        u.badge.textContent = same ? 'Alex’s example' : `Changed · Alex: ${exampleText(col)}`;
+      }
+      if (ui['Daytime/evening attendance'].seg) {
+        const want = String(profile['Daytime/evening attendance']);
+        const on = $('#attendance [aria-checked="true"]');
+        if (on && on.dataset.val !== want) ui['Daytime/evening attendance'].seg.set(want);
+      }
+      // Summary line under the reset button.
+      const changed = Object.keys(ui).filter(c => profile[c] !== base[c]);
+      const total = Object.keys(ui).length;
+      $('#lab-status').innerHTML = changed.length === 0
+        ? `All ${total} answers are <b>Alex’s example values</b>.`
+        : `You changed <b>${changed.length}</b> of ${total}: ${changed.map(c => LABEL[c]).join(', ')}. The other ${total - changed.length} are still Alex’s example.`;
+      $('#reset-alex').disabled = changed.length === 0;
+      renderWalk(changed);
+    }
+
+    /* Walkthrough: Alex → change courses passed to 6 → watch the score. */
+    const alexScore = score(base), passed6Score = score({ ...base, [PASSED]: 6 });
+    const cls = s => (s >= CUTOFF ? 'dropout' : 'other outcome');
+    function renderWalk(changed) {
+      const atAlex = changed.length === 0;
+      const didStep2 = changed.length === 1 && changed[0] === PASSED && profile[PASSED] === 6;
+      $('[data-walk="1"]').classList.toggle('done', atAlex || didStep2);
+      $('[data-walk="2"]').classList.toggle('done', didStep2);
+      $('[data-walk="3"]').classList.toggle('done', didStep2);
+      $('#walk-result').innerHTML = `Alex scores <b>${alexScore.toFixed(3)}</b> (${cls(alexScore)}). With 6 courses passed and nothing else changed, the score drops to <b>${passed6Score.toFixed(3)}</b> (${cls(passed6Score)}).`;
+    }
+    function resetToAlex() {
+      Object.assign(profile, base);
+      Object.keys(ui).forEach(clearError);
+      hideNotice();
+      render(); update();
+    }
+    $('#reset-alex').addEventListener('click', resetToAlex);
+    $('[data-walk-act="reset"]').addEventListener('click', resetToAlex);
+    $('[data-walk-act="goto"]').addEventListener('click', () => {
+      const u = ui[PASSED];
+      u.el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      flash(PASSED);
+      u.box.focus({ preventScroll: true });
+      u.box.select();
+    });
+
     function markPreset(name) { $$('.presets .chip').forEach(c => c.classList.toggle('is-active', c.dataset.preset === name)); }
     $$('.presets .chip').forEach(chip => chip.addEventListener('click', () => {
-      Object.assign(profile, base, presets[chip.dataset.preset]);
-      attendance.set(profile['Daytime/evening attendance']);
-      applyCaps(); sync(); update(true); markPreset(chip.dataset.preset);
+      const name = chip.dataset.preset;
+      Object.assign(profile, base, presets[name]);
+      Object.keys(ui).forEach(clearError);
+      const list = Object.keys(presets[name]).filter(c => presets[name][c] !== base[c]).map(c => `${LABEL[c].toLowerCase()} ${shown(c)}`);
+      showNotice(`Loaded the “${PRESET_NAMES[name]}” example: ${list.join(', ')}. Everything else is Alex’s example.`);
+      render(); update(); markPreset(name);
     }));
 
     // Gauge.
@@ -685,7 +885,7 @@
         svgEl('title', {}, c).textContent = `${p.k} passed → score ${p.s.toFixed(3)}`;
         const hit = svgEl('rect', { class: 'hit', x: x(p.k) - 12, y: WY0, width: 24, height: WY1 - WY0 + 20, tabindex: 0,
           role: 'button', 'aria-label': `Set courses passed to ${p.k}, score ${p.s.toFixed(3)}` }, wi);
-        const pick = () => { profile[P + '(approved)'] = p.k; sync(); update(true); markPreset(null); };
+        const pick = () => setValue(PASSED, p.k, { from: 'chart' });
         hit.addEventListener('click', pick);
         hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
         if (p.k % step === 0 || p.k === enrolled) svgEl('text', { x: x(p.k), y: WY1 + 16, 'text-anchor': 'middle' }, wi).textContent = p.k;
@@ -710,6 +910,6 @@
       $('#verdict-text').innerHTML = `The model turned the profile into numbers, applied its learned weights and returned <strong>${s.toFixed(3)}</strong>. That is ${flagged ? 'at or above' : 'below'} the <strong>${CUTOFF}</strong> cutoff, so it assigns the <strong>${flagged ? 'dropout' : 'other outcome'}</strong> class.`;
       drawWhatIf();
     }
-    applyCaps(); sync(); update();
+    render(); update();
   })();
 })();
