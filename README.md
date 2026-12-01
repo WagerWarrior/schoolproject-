@@ -160,8 +160,8 @@ plus first-semester results (B). Dropout is 1; Enrolled and Graduate are 0.
 
 The project includes data checks, training-only exploration, encoding, scaling,
 a baseline, three classification methods, tuning, the final B evaluation,
-model interpretation, and a local Streamlit app. See Requirements Review.txt
-for the remaining submission work and Code Guide.txt for a simple reading order.
+model interpretation, the Vercel website, and an older optional Streamlit app. See submission/Submission Checklist.txt
+for submission status and Code Guide.txt for a simple reading order.
 
 ## Reproduce the experiments (optional for running the app)
 
@@ -190,7 +190,7 @@ python 16_compare_cutoffs.py
 
 After locking the model settings, the final evaluation was run with
 `python 17_evaluate_final_model.py`. Read the saved results rather than rerunning
-it to guide further tuning. The application is built; the final report draft still needs team review and completion.
+it to guide further tuning. The application and report are prepared; see the submission checklist for upload status.
 
 After the final artifact exists, `python 18_explain_model.py` explains weights
 and original-column importance using training-only folds. It does not rerun
@@ -384,5 +384,5 @@ The current intake is in `report/Group I Intake and Data Dictionary Updated.docx
 It explains the project choices, evidence, limitations and changes from the proposal.
 `resources/data_dictionary.csv` covers all 35 source columns and the derived target;
 `resources/verified_code_mappings.json` supplies the complete category code keys.
-See `submission/Submission Checklist.txt` for checked upload requirements and remaining
-team contribution statements. Prepared files have not been uploaded to eClass.
+See `submission/Submission Checklist.txt` for checked upload requirements and
+submission status. Prepared files have not been uploaded to eClass.

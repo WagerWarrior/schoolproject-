@@ -1,0 +1,31 @@
+FINAL PACKAGE REVIEW — December 1, 2026
+
+Prepared four separate uploads: intake/data dictionary DOCX, presentation PDF,
+report DOCX, and source-code ZIP. Documents are supplied separately; report/
+is omitted from the source ZIP. The ZIP otherwise contains all tracked files.
+All five student numbers were verified in the private document copies only.
+The public repository and source ZIP do not include those student numbers.
+
+Checks completed
+- GitHub main and local main matched before this documentation update.
+- Python source parses; project dependencies pass pip check.
+- App checks pass: pages, filters, score/pipeline agreement, cutoff and invalid counts.
+- Alex scores: 0.3996734008625352; changing only courses passed to six: 0.11690804059648417.
+- Web scoring export matches sklearn on 200 fictional profiles in an isolated copy.
+- Live Vercel app.js, data.js and styles.css match repository files.
+- Saved final metrics reconcile with 216 TP, 501 TN, 100 FP and 68 FN (885 students).
+- Dictionary contains all 35 source fields and the derived target.
+- Private report/intake include all five IDs and the live Vercel URL.
+- Final PDF contains 12 slides, all five IDs and the corrected Vercel demonstration.
+- Updated ID pages were rendered and visually inspected; other DOCX page images
+  were unchanged from the previously reviewed copies.
+
+Requirements evidence: submission/Requirements Walkthrough.txt.
+Earlier dated reviews are retained as history; contribution statements are now
+included in the report. The source and report retain AI-assistance disclosure.
+
+Limits
+No new test-set evaluation or tuning was performed. A fresh Kaggle download on
+another teammate's machine remains untested; earlier clean setup used the existing CSV.
+This review does not guarantee a grade or absence of every possible bug.
+The eClass session expired. Upload and confirmed submission receipt are still outstanding.

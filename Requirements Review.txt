@@ -1,8 +1,10 @@
-CURRENT STATUS — November 30, 2026
+CURRENT STATUS — December 1, 2026
 Intake/dictionary technical review and live upload requirements are complete.
 See submission/Submission Checklist.txt and submission/Intake and Upload Review.txt
 for current status; earlier dated entries below are retained as review history.
-Remaining report requirement: factual member contribution self-assessments.
+The report includes team contributions. The Vercel website is the main app.
+The dated sections below are historical review notes, not current blockers.
+Current remaining steps: eClass sign-in, upload, submission confirmation, and presentation.
 
 ITEC 3040 — FINAL SUBMISSION REQUIREMENTS REVIEW
 Checked November 25, 2026 against the live eClass updated-v2 project brief, pages 1, 3 and 4.
