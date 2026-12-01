@@ -1,0 +1,61 @@
+CODE AND REQUIREMENTS REVIEW — November 30, 2026
+
+Reviewed main at 10fb830 and the working changes described below. Reopened the
+live ITEC_3040_Project_2026_updated_v2 brief (eClass resource 4550502), pages 1–4.
+No critical correctness defect found in the reviewed modeling or scoring path.
+This is a scoped review, not a guarantee of a grade or freedom from every bug.
+
+Fixes made
+1. app.py: replaced deprecated use_container_width arguments with width='stretch'.
+   This keeps the same layout and removes the Streamlit deprecation messages.
+2. 19_build_app_model.py: check B, unique training identifiers, 3,539 rows,
+   membership matching the training manifest and binary labels before fitting.
+   Treat convergence warnings as errors, matching final training. A malformed
+   split or incomplete fit must not silently become the app's saved model.
+3. Report: clarified that no engineered features were added, updated verification
+   and course-brief date, and corrected ambiguous per-profile explanation wording.
+
+Review scope
+Read scripts 01–20, preprocessing.py, app.py, check_app.py, feature plan, locked
+configuration, requirements, README and saved aggregate outputs. Checked target
+mapping, input sets, split alignment, fitted preparation within validation folds,
+model comparison, settings/cutoff selection, final evaluation guard, interpretation,
+subgroup joins, fictional inputs, and exclusions from tracked source.
+The baseline is separate from Logistic Regression, Decision Tree and Random Forest.
+The brief requires at least two suitable methods; all three are implemented.
+The app uses the saved pipeline and cutoff 0.3; it does not retrain on form input.
+
+Validation completed
+- All Python source files parse.
+- check_app.py passes pages, model filter/empty selection, importance controls,
+  direct-pipeline agreement, locked cutoff, Alex's 4-to-6 example and invalid counts.
+- pip check passes in the existing project environment.
+- All initial model validation records cover the 3,539 training students once per
+  model, match the shared fold manifest and contain no test students.
+- Final saved confusion counts reconcile with accuracy, precision, recall and F1.
+  Final test predictions were not regenerated; the test was not used for new tuning.
+- In an isolated copy of tracked source, copied the existing assigned CSV and ran
+  01–04 then 19. Rebuilt scores matched the original pipeline on training inputs
+  with numerical tolerance 1e-12. The real model and final metrics were untouched.
+- Removing a training input and its matching label caused the rebuild guard to
+  fail without creating a model. This check was isolated from the project.
+- git diff --check passes.
+
+Limits and submission blockers
+A fresh Kaggle download on a teammate's machine was not tested. November 25's
+separate Python 3.12 environment check remains documented in App Verification.txt.
+No new model selection or full experimental rerun was needed for these changes.
+The final report still requires factual contribution statements from all members.
+The corrected local intake/dictionary covers the assigned 35 columns, but the team
+must confirm its version. Do not substitute the old shared intake from another dataset.
+The shared Google Slides deck was updated after Editor access was granted.
+All 12 slides were exported and visually checked; speaker notes are present.
+The conclusion, methods, EDA, validation and limitations are included.
+
+Known scientific limits, already disclosed
+Only the locked B model has final test results; A/B comparisons are validation.
+One institution, missing dropout timing, uncalibrated scores, enrolled outcomes,
+post-selection subgroup analysis and correlated-feature permutation limits prevent
+claims of prospective accuracy, causal effects, fairness or deployment readiness.
+Cohort filters and per-profile feature explanations from the proposal are not
+implemented. The required useful interaction is met by the fictional sample form.

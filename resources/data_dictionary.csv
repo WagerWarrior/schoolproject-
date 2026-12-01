@@ -1,0 +1,73 @@
+field,type,observed_values,meaning_and_implemented_treatment
+Marital status,Category code,1 to 6; 6 distinct,"Relationship status. 1 single; 2 married; 3 widowed; 4 divorced; 5 de facto union; 6 legally separated. Categorical; review fairness use.
+Excluded from A and B. Used only for descriptive subgroup validation review; binary groups retain source codes in that audit."
+Application mode,Category code,1 to 18; 18 distinct,"How the student entered the institution, such as the main application route, transfer or entry for people over 23. Codes 1–18 are labels, not scores. Full code key follows. Enrollment predictor.
+A and B: decode the category, retain explicit Unknown groups, then one-hot encode inside each training fold. Unseen categories produce all-zero indicators for that field."
+Application order,Integer,0 to 9; 8 distinct,"Where the program ranked among the student’s application choices. UCI describes 0 as first choice and 9 as last; one record is 0. Retain the recorded order and document that the paper reports a minimum of 1.
+A and B: numeric input. Standardize inside training folds for logistic regression; leave unscaled for trees."
+Course,Category code,1 to 17; 17 distinct,"The degree program, not an individual class. For example, code 12 means Nursing and 7 means Informatics Engineering. Full code key follows. Categorical enrollment predictor.
+A and B: decode the category, retain explicit Unknown groups, then one-hot encode inside each training fold. Unseen categories produce all-zero indicators for that field."
+Daytime/evening attendance,Binary code,0 to 1; 2 distinct,"When the student attends classes: 1 daytime, 0 evening. Binary enrollment predictor.
+A and B: keep the recorded 0/1 value unchanged; do not standardize."
+Previous qualification,Category code,1 to 17; 17 distinct,"Education the student had before entry. For example, 1 is secondary education and 2 is a bachelor’s degree. It is a category, not an admission mark. Full code key follows.
+A and B: decode the category, retain explicit Unknown groups, then one-hot encode inside each training fold. Unseen categories produce all-zero indicators for that field."
+Nacionality,Category code,1 to 21; 21 distinct,"The student’s nationality; source spelling retained. For example, 1 Portuguese and 14 Brazilian. Full code key follows. Review fairness use; different from International status.
+Excluded from A and B. Used only for descriptive subgroup validation review; binary groups retain source codes in that audit."
+Mother's qualification,Category code,1 to 29; 29 distinct,"Mother’s recorded education level. Full code key follows. Code 19 means unknown (130 rows). Treat it as an explicit unknown category, not an education level.
+A and B: decode the category, retain explicit Unknown groups, then one-hot encode inside each training fold. Unseen categories produce all-zero indicators for that field."
+Father's qualification,Category code,1 to 34; 34 distinct,"Father’s recorded education level. Full code key follows. Code 24 means unknown (112 rows). Parent code lists differ; do not reuse the mother’s lookup.
+A and B: decode the category, retain explicit Unknown groups, then one-hot encode inside each training fold. Unseen categories produce all-zero indicators for that field."
+Mother's occupation,Category code,1 to 32; 32 distinct,"Mother’s recorded job category, not income. Full code key follows. Code 13 means blank/unspecified (17 rows); handle as an explicit unknown category.
+A and B: decode the category, retain explicit Unknown groups, then one-hot encode inside each training fold. Unseen categories produce all-zero indicators for that field."
+Father's occupation,Category code,1 to 46; 46 distinct,"Father’s recorded job category, not income. Full code key follows. Code 13 means blank/unspecified (19 rows). Father and mother occupation code lists differ.
+A and B: decode the category, retain explicit Unknown groups, then one-hot encode inside each training fold. Unseen categories produce all-zero indicators for that field."
+Displaced,Binary code,0 to 1; 2 distinct,"Whether the student is recorded as studying away from home: 1 yes, 0 no. The paper refers to displacement from home; it does not define a distance threshold. Do not interpret this as refugee status.
+A and B: keep the recorded 0/1 value unchanged; do not standardize."
+Educational special needs,Binary code,0 to 1; 2 distinct,"Whether special educational needs are recorded: 1 yes, 0 no. No diagnosis or severity is provided. Review fairness use.
+Excluded from A and B. Used only for descriptive subgroup validation review; binary groups retain source codes in that audit."
+Debtor,Binary code,0 to 1; 2 distinct,"Whether the student is flagged as owing money: 1 yes, 0 no. No debt amount or precise debt type is given.
+Excluded from A and B because availability at the input window is unverified. No financial-risk comparison was implemented."
+Tuition fees up to date,Binary code,0 to 1; 2 distinct,"Whether tuition payments are current: 1 yes, 0 no. A 0 means not up to date, not zero tuition.
+Excluded from A and B because availability at the input window is unverified. No financial-risk comparison was implemented."
+Gender,Binary code,0 to 1; 2 distinct,"Recorded gender code: 1 male, 0 female. These are the source’s two categories, not a complete account of gender identity. Review fairness use.
+Excluded from A and B. Used only for descriptive subgroup validation review; binary groups retain source codes in that audit."
+Scholarship holder,Binary code,0 to 1; 2 distinct,"Whether the student holds a scholarship: 1 yes, 0 no. It does not state scholarship value or type.
+Excluded from A and B because availability at the input window is unverified. No financial-risk comparison was implemented."
+Age at enrollment,Integer,17 to 70; 46 distinct,"Age in years when the student enrolled. Numeric enrollment predictor. Observed ages are 17–70.
+A and B: numeric input. Standardize inside training folds for logistic regression; leave unscaled for trees."
+International,Binary code,0 to 1; 2 distinct,"Whether classified as an international student: 1 yes, 0 no. This is an administrative status, not the nationality code.
+Excluded from A and B. Used only for descriptive subgroup validation review; binary groups retain source codes in that audit."
+Curricular units 1st sem (credited),Integer,0 to 20; 21 distinct,"First semester: Number of course units granted academic credit. This is not the number of ECTS credit points. The documentation does not specify the basis of each credit award.
+B only: numeric input. Standardize for logistic regression inside training folds; leave unscaled for trees. A excludes this semester-one field."
+Curricular units 1st sem (enrolled),Integer,0 to 26; 23 distinct,"First semester: Number of course units the student registered for.
+B only: numeric input. Standardize for logistic regression inside training folds; leave unscaled for trees. A excludes this semester-one field."
+Curricular units 1st sem (evaluations),Integer,0 to 45; 35 distinct,"First semester: Number of assessment/evaluation attempts across the course units. Attempts can exceed the number of units because a unit may have multiple attempts.
+B only: numeric input. Standardize for logistic regression inside training folds; leave unscaled for trees. A excludes this semester-one field."
+Curricular units 1st sem (approved),Integer,0 to 26; 23 distinct,"First semester: Number of course units passed. Here “approved” means successfully completed.
+B only: numeric input. Standardize for logistic regression inside training folds; leave unscaled for trees. A excludes this semester-one field."
+Curricular units 1st sem (grade),Decimal,0 to 18.875; 805 distinct,"First semester: Average course-unit grade on a 0–20 scale. Keep decimals. A recorded 0 must not automatically be interpreted as a genuine exam score; compare with passed units and assessment attempts.
+B only: numeric input. Standardize for logistic regression inside training folds; leave unscaled for trees. A excludes this semester-one field."
+Curricular units 1st sem (without evaluations),Integer,0 to 12; 11 distinct,"First semester: Number of course units with no recorded evaluation. This does not prove the student failed them.
+B only: numeric input. Standardize for logistic regression inside training folds; leave unscaled for trees. A excludes this semester-one field."
+Curricular units 2nd sem (credited),Integer,0 to 19; 19 distinct,"Second semester: Number of course units granted academic credit. This is not the number of ECTS credit points. The documentation does not specify the basis of each credit award.
+Excluded from A and B because it is beyond the semester-one input window."
+Curricular units 2nd sem (enrolled),Integer,0 to 23; 22 distinct,"Second semester: Number of course units the student registered for.
+Excluded from A and B because it is beyond the semester-one input window."
+Curricular units 2nd sem (evaluations),Integer,0 to 33; 30 distinct,"Second semester: Number of assessment/evaluation attempts across the course units. Attempts can exceed the number of units because a unit may have multiple attempts.
+Excluded from A and B because it is beyond the semester-one input window."
+Curricular units 2nd sem (approved),Integer,0 to 20; 20 distinct,"Second semester: Number of course units passed. Here “approved” means successfully completed.
+Excluded from A and B because it is beyond the semester-one input window."
+Curricular units 2nd sem (grade),Decimal,0 to 18.5714; 786 distinct,"Second semester: Average course-unit grade on a 0–20 scale. Keep decimals. A recorded 0 must not automatically be interpreted as a genuine exam score; compare with passed units and assessment attempts.
+Excluded from A and B because it is beyond the semester-one input window."
+Curricular units 2nd sem (without evaluations),Integer,0 to 12; 10 distinct,"Second semester: Number of course units with no recorded evaluation. This does not prove the student failed them.
+Excluded from A and B because it is beyond the semester-one input window."
+Unemployment rate,Decimal,7.6 to 16.2; 10 distinct,"Background unemployment percentage associated with the record, not whether this student is unemployed. 12.4 means 12.4%. Source is PORDATA; exact reference period and release timing are absent from the CSV.
+Excluded from A and B because reference period, timing or interpretation is not sufficiently established."
+Inflation rate,Decimal,-0.8 to 3.7; 9 distinct,"Background percentage change in prices. Negative values indicate falling prices, not missing data. Source is PORDATA; exact reference period and release timing are absent from the CSV.
+Excluded from A and B because reference period, timing or interpretation is not sufficiently established."
+GDP,Decimal,-4.06 to 3.51; 10 distinct,"Gross domestic product is a measure of economic output. This field contains a macroeconomic series, not family income. Values are −4.06 to 3.51; documentation reviewed does not specify the unit or transformation. Do not label it euros or percent growth without further evidence.
+Excluded from A and B because reference period, timing or interpretation is not sufficiently established."
+Target,Outcome text,"Dropout, Enrolled, Graduate","The recorded outcome at the end of the normal program duration: Dropout (left), Graduate (completed), Enrolled (still studying). Counts: 1,421 / 2,209 / 794. Enrolled is not a guarantee of later graduation. Outcome only, never a predictor.
+Outcome only; never a model input."
+dropout (derived),Binary target,"0, 1","Our course-required binary outcome: 1 when Target is Dropout; 0 when Enrolled or Graduate. Keep original Target. Counts: 1 = 1,421; 0 = 3,003. Never use either target as an input feature.
+Outcome only; never a model input."

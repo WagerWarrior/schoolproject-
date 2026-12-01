@@ -1,0 +1,40 @@
+GROUP I SUBMISSION CHECKLIST — November 30, 2026
+
+Checked and prepared
+- Updated intake and full dictionary: report/Group I Intake and Data Dictionary Updated.docx.
+  Covers all 35 source columns plus the derived outcome; original proposal retained separately.
+- Machine-readable dictionary: resources/data_dictionary.csv; category keys in
+  resources/verified_code_mappings.json.
+- Report: report/Student Dropout Report Draft.docx. Technical content reviewed;
+  agreed responsibilities are now included. Andrew’s work remains pending.
+- Python code, Streamlit app, requirements.txt and README setup instructions.
+- Three classifiers plus baseline; validation comparisons, final test metrics,
+  confusion matrix, interpretation, subgroup review and limitations documented.
+- Shared 12-slide presentation includes conclusion; slides and notes checked.
+- See Code Review.txt, Intake and Upload Review.txt and App Verification.txt for evidence.
+
+Required before final upload
+1. Andrew must complete his assigned slide preparation/rehearsal. Each member
+   should confirm their completed work in the report's contribution section, then
+   review the report together. The report still distinguishes assigned from completed work.
+2. Read the updated intake and scope changes as a team. No team approval is implied.
+3. Upload the approved intake/dictionary, final report, source ZIP with app/README,
+   and presentation to the assignment. Retain the submission receipt.
+
+Verified upload requirements
+https://eclass.yorku.ca/mod/assign/view.php?id=4523187
+Project Group I; due Tuesday December 1, 2026, 11:59 PM (Toronto).
+Maximum 20 files; maximum 2 GB per file. No extension restriction, mandatory ZIP,
+or required filename pattern was displayed in the inspected form.
+Nothing was uploaded or submitted during this review.
+
+Presentation preparation
+All five members must participate. Confirm speaking sections and rehearse the app.
+A fresh dataset download/setup on a teammate's machine is recommended; earlier
+clean-environment checks used the existing assigned CSV. No hosted demo is verified.
+
+Package boundaries
+The source ZIP contains tracked code, documentation and aggregate outputs only.
+Raw data, row-level predictions, credentials, environments and fitted models are excluded.
+Follow README.md to obtain the assigned data and rebuild the local app model.
+The Upload files folder contains current candidates, not a completed submission.

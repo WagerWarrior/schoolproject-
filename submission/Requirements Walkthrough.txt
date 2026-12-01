@@ -1,0 +1,62 @@
+REQUIREMENTS WALKTHROUGH — November 30, 2026
+
+Based on the saved course brief, pages 3–4, previously verified against eClass.
+Source: https://eclass.yorku.ca/mod/resource/view.php?id=4550502
+
+1. Proposal, intake and dictionary: implemented. Updated intake covers the problem,
+hypothesis, source, scope and governance. Dictionary covers all 35 source fields
+plus the derived target, including excluded fields. The original proposal contains
+the planned timeline; it is included separately in the local Upload files folder.
+Explain: the brief says 37 columns, but the assigned CSV actually contains 35.
+
+2. Exploratory analysis: implemented in script 05 and the report's EDA figure.
+Class balance, missingness, age/grade distributions and outcome relationships are
+covered. Detailed exploration uses training students only.
+Explain: a majority prediction gets about 67.9% accuracy but catches no dropouts.
+
+3. Preprocessing: implemented in scripts 01–04 and preprocessing.py.
+Known codes become labels; unknowns and recorded zeros are retained. Categories
+are one-hot encoded; numeric inputs are scaled for logistic regression. There was
+no blank-cell imputation or extra engineered feature. The report explains both.
+Explain: fit preparation inside each fold so validation data do not teach it.
+
+4. Classification: baseline plus THREE methods, exceeding the minimum TWO.
+Scripts 08, 10 and 11 compare logistic regression, decision tree and random forest.
+Explain: logistic combines weights; a tree asks questions; a forest combines trees.
+
+5. Evaluation and interpretation: required metrics and confusion matrix are in
+the report and results/final_test_metrics.json. Tuning uses training validation;
+only locked B has final test results. Script 18 checks importance.
+Explain: 216 caught, 68 missed, 100 false alarms, 501 correct other outcomes.
+Lower cutoff increases both detections and false alarms. Importance is not causation.
+
+6. Interactive app: app.py shows results, importance and a fictional profile form.
+The sample prediction meets the useful-interaction requirement; cohort filtering
+is an example in the brief, not an additional mandatory feature.
+Explain: inputs -> one-row table -> saved preparation -> score -> cutoff 0.3.
+
+7. Discussion and reproducibility: report covers limitations, ethics and future work.
+README now provides a fresh setup sequence, data location, model rebuild, checks,
+launch commands and a separate optional experiment workflow. All code is Python.
+Fresh download on another team member's computer remains a recommended rehearsal.
+
+Team self-assessment: responsibilities are documented, but Andrew's assigned work
+is pending. Each member must confirm actual completed work; everyone must present.
+Do not treat an assigned responsibility as evidence it was completed.
+
+Focused code review this pass
+Re-read split construction, shared preprocessing, baseline/logistic validation,
+locked app rebuild and form scoring. No blocking defect found in those paths.
+Earlier review of scripts 01–20 is recorded in Code Review.txt.
+Comments explain row alignment, fold-only fitting and the nondefault cutoff.
+The code uses ordinary pandas/scikit-learn steps; a more abstract framework is not
+needed. Some training scripts repeat metric code, which keeps each experiment
+readable; this is a maintainability trade-off, not a correctness failure.
+App input limits allow some profiles outside observed data ranges; the app warns
+that unusual profiles may be unreliable. This remains a classroom-only limitation.
+
+Documentation fixes
+README previously activated an environment before creating it. Added ordered fresh
+setup instructions for macOS/Linux and Windows, exact preparation commands and
+separate optional experiment instructions. Changed historical testing statements
+to past tense and updated contribution status. Original proposal retained for timeline.

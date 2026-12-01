@@ -1,0 +1,13 @@
+TEAM CONTRIBUTIONS AND RESPONSIBILITIES
+
+Tamir Azbel — Technical lead for data preparation, model implementation, app development and technical integration.
+
+Hannah May Juan — Dataset review, data dictionary and explanations of preprocessing.
+
+Andrew Shepetchuk — Slide preparation and presentation rehearsal. Pending completion; Andrew did not participate in the shared work session.
+
+Reema Taskea — Model comparisons, checking that slide metrics match the report, and the conclusion.
+
+Mary Vennam — Intake and data dictionary review, report editing, testing the app with a fictional student, and checking the final submission files.
+
+Agreed task allocation; Andrew’s work remains pending. Each member should confirm their own completed work for the required self-assessment. AI tools assisted with code, documentation and testing.

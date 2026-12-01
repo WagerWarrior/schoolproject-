@@ -1,10 +1,10 @@
-/* One Semester In: interactive front end. Data comes from data.js (20_export_web_data.py). */
+/* One Semester In: interactive front end. Data comes from data.js (21_export_web_data.py). */
 (() => {
   'use strict';
   const D = window.PROJECT;
   if (!D) {
     document.body.insertAdjacentHTML('afterbegin',
-      '<p style="padding:90px 24px;text-align:center">data.js is missing. Run <code>python 20_export_web_data.py</code> first.</p>');
+      '<p style="padding:90px 24px;text-align:center">data.js is missing. Run <code>python 21_export_web_data.py</code> first.</p>');
     return;
   }
   const M = D.metrics;
