@@ -1,5 +1,7 @@
-APP AVAILABLE: streamlit run app.py; local URL http://127.0.0.1:8501.
-See README.md for setup and limitations; run python check_app.py to verify.
+MAIN APP: https://one-semester-in.vercel.app
+Open the Vercel website in a browser. No installation is needed.
+See README.md for current setup and limitations. Streamlit is an older optional interface.
+The development notes below are historical, not a current setup checklist.
 
 CURRENT STATUS: Final Logistic B C=1 cutoff 0.3 evaluated on 885 test rows.
 See README.md and results/final_test_metrics.json. Earlier text is historical.

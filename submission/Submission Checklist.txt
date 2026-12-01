@@ -7,7 +7,8 @@ Checked and prepared
   resources/verified_code_mappings.json.
 - Report: report/Student Dropout Report Draft.docx. Technical content reviewed;
   agreed responsibilities are now included. Andrew’s work remains pending.
-- Python code, Streamlit app, requirements.txt and README setup instructions.
+- Python analysis, Vercel website in web/, requirements.txt and README setup instructions.
+  Streamlit remains an older optional local interface.
 - Three classifiers plus baseline; validation comparisons, final test metrics,
   confusion matrix, interpretation, subgroup review and limitations documented.
 - Shared 12-slide presentation includes conclusion; slides and notes checked.
@@ -31,7 +32,7 @@ Nothing was uploaded or submitted during this review.
 Presentation preparation
 All five members must participate. Confirm speaking sections and rehearse the app.
 A fresh dataset download/setup on a teammate's machine is recommended; earlier
-clean-environment checks used the existing assigned CSV. No hosted demo is verified.
+clean-environment checks used the existing assigned CSV. Hosted scoring assets verified against the repository on December 1.
 
 Package boundaries
 The source ZIP contains tracked code, documentation and aggregate outputs only.

@@ -30,14 +30,14 @@ only locked B has final test results. Script 18 checks importance.
 Explain: 216 caught, 68 missed, 100 false alarms, 501 correct other outcomes.
 Lower cutoff increases both detections and false alarms. Importance is not causation.
 
-6. Interactive app: app.py shows results, importance and a fictional profile form.
+6. Interactive app: the Vercel website in web/ shows results, importance and a fictional profile form.
 The sample prediction meets the useful-interaction requirement; cohort filtering
 is an example in the brief, not an additional mandatory feature.
-Explain: inputs -> one-row table -> saved preparation -> score -> cutoff 0.3.
+Explain: inputs -> exported preparation and model weights -> browser score -> cutoff 0.3.
 
 7. Discussion and reproducibility: report covers limitations, ethics and future work.
 README now provides a fresh setup sequence, data location, model rebuild, checks,
-launch commands and a separate optional experiment workflow. All code is Python.
+launch commands and a separate optional experiment workflow. Training is Python; the main website uses HTML, CSS and JavaScript.
 Fresh download on another team member's computer remains a recommended rehearsal.
 
 Team self-assessment: responsibilities are documented, but Andrew's assigned work

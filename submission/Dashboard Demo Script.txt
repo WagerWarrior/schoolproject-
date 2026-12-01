@@ -1,14 +1,15 @@
-Presenter: Tamir Azbel — Interactive Dashboard (slide 10; formerly slide 7).
+Presenter: Tamir Azbel — Interactive website (slide 10).
 
-Simple demo script
-1. Open Results: “This page compares our models and shows the final test results separately.”
-2. Open Try a made-up profile: “Alex is a fictional student. We keep the default inputs and calculate a model score.”
+1. Open https://one-semester-in.vercel.app and show the final results.
+   “We keep final test results separate from our validation comparisons.”
+2. Scroll to Meet Alex and select Reset to Alex’s example.
+   “Alex is a fictional student. The website scores these inputs automatically.”
 3. Show four courses passed: “The score is 0.400, above our 0.3 cutoff.”
-4. Change only courses passed to six and calculate again: “The score falls to 0.117, below the cutoff. This shows how the model responds to this input; it does not prove that passing two more courses causes this change in real-world dropout risk.”
-5. Open What mattered: “Courses passed had the largest importance in our validation check. These are associations, not causes.”
+4. Change only Courses passed to six.
+   “The score updates to 0.117, below the cutoff. This shows model behavior,
+   not proof that changing an input causes a real student outcome.”
+5. Explain: “Python trained the model. The website uses the exported weights
+   in JavaScript to calculate the same score in the browser.”
 
-Rehearsal: start the local app before presenting and keep the default profile ready. Allow about two minutes for the demonstration.
-
-Technical reference
-Demonstrate the submitted Streamlit app locally: Results, What mattered, Try a made-up profile. Alex defaults: age20, Nursing, six courses enrolled, four passed, average grade12/20. Other defaults unchanged: .399673 rounds to .400, above .3. Change only courses passed to six: .116908 rounds to .117. This changes a model score, not a verified dropout probability or causal effect. Re-run the app for rehearsal. Source: app.py and check_app.py. The earlier Vercel surface is not the submitted Python app and is not needed for this demonstration.
-
+Keep the website open before presenting. No Calculate button or Streamlit is needed.
+The score is not a calibrated probability. Use fictional profiles only.

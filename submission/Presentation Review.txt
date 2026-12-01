@@ -1,3 +1,8 @@
+CURRENT PRESENTATION — December 1, 2026
+The submission PDF now describes the Vercel website on slide 10 and links to it
+on slides 10 and 12. Chart category labels have been corrected.
+The notes below describe earlier review passes and the older Streamlit interface.
+
 PRESENTATION CORRECTIONS AND SIMPLE SPEAKING NOTES
 Reviewed November 30 against the shared Google Slides text and repository results.
 Keep the team's visual design and existing work.

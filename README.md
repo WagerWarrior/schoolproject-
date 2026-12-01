@@ -11,9 +11,11 @@ Dropout is 1; Enrolled and Graduate are 0. This is a classroom demonstration.
 Explore the results and try a fictional student in the Meet Alex section.
 Change the inputs to see the score update automatically. Use made-up profiles only;
 the score is not a confirmed probability or a basis for real student decisions.
-The source code is included in `web/`; the setup below runs the Python analysis and Streamlit app locally.
+The main app is the Vercel website built with HTML, CSS and JavaScript in `web/`.
+Python trained the model; the website uses its exported weights to score profiles in the browser.
+The older Streamlit interface remains an optional local version.
 
-## Quick start
+## Reproduce the Python analysis locally
 
 Download and extract the source ZIP, or clone
 [the repository](https://github.com/WagerWarrior/schoolproject-).
@@ -68,7 +70,7 @@ Step 19 learns the already-selected model from training rows only; it does not
 choose new settings or evaluate the test set. If it says the model already exists,
 no rebuild is needed. Do not delete the existing model just to run setup again.
 
-### 4. Check and open the app
+### 4. Optional: check and open the older Streamlit interface
 
 ```bash
 python check_app.py
@@ -79,7 +81,7 @@ Open http://127.0.0.1:8501. Stop the app with Ctrl+C in the terminal.
 Next time, activate the same environment and run the Streamlit command again.
 You do not need to repeat data preparation or model building.
 
-The app has three pages:
+The older Streamlit interface has three pages:
 
 - **Results:** compares saved validation results and shows final test results separately.
 - **What mattered:** shows which inputs the model relied on in validation.
@@ -92,10 +94,10 @@ Inputs are not saved. The app runs locally; GitHub hosts its source code.
 
 The Results and What mattered pages work from tracked aggregate files even when
 the local model is missing. The fictional-profile page and `check_app.py` need
-the model from step 19. Raw data, fitted models, environments and row-level
-predictions are excluded from Git; they must be created locally as above.
+the model from step 19. Raw data, binary fitted model files, environments and row-level predictions are
+excluded from Git. The web app includes exported model parameters in `web/data.js`.
 
-## Interactive web front end
+## Main app: Vercel website
 
 `web/` is a static, animated version of the same story: the 885 test students
 as dots sorting into caught, missed, false alarms and correct; flip-card
@@ -108,13 +110,13 @@ directory: `web`).
 model). It holds aggregate results and the locked model's fitted parameters,
 with no student rows. The page scores profiles with the same logistic
 regression math; the export script checks it against `predict_proba` on 200
-random profiles before saving. The Streamlit app is unchanged.
+random profiles before saving. Streamlit is not required to use the website.
 
 ## Where to start reading
 
 Read `Code Guide.txt` for definitions and the purpose of each script. Start with
 `feature_plan.json`, `04_split_data.py`, `preprocessing.py`,
-`08_train_first_models.py`, then the scoring block in `app.py`.
+`08_train_first_models.py`, `21_export_web_data.py`, then the scoring function in `web/app.js`.
 `submission/Requirements Walkthrough.txt` maps every requirement to its evidence.
 The report and intake are in `report/`; current submission status is in
 `submission/Submission Checklist.txt`.
